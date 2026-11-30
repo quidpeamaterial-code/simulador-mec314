@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Simulador MEC 314</title>
+<title>Teoría MEC 314</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" media="print" data-font>
 <style>
@@ -109,6 +109,8 @@ main{flex:1;min-width:0;padding-left:max(16px,env(safe-area-inset-left,0px));pad
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sunk)}
 .seg button{border:0;background:transparent;min-height:40px;padding:0 14px;font-weight:600;font-size:.9rem;color:var(--ink2);cursor:pointer}
 .seg button.on{background:var(--card);color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.labtabs .seg{display:flex;flex-wrap:wrap}
+.labtabs .seg button{flex:1 1 auto;white-space:nowrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:.88rem;color:var(--ink2);cursor:pointer}
 .chip.on{border-color:var(--acc);color:var(--acc);background:var(--acc-weak)}
@@ -595,6 +597,8 @@ details.pr-c[open]>summary::after{transform:rotate(-135deg)}
 <div id="app"></div><noscript><p style="padding:16px">Este simulador necesita JavaScript.</p></noscript>
 <script>
 document.querySelectorAll('link[data-font]').forEach(l => { const on = () => { l.media = 'all'; }; if (l.sheet) on(); else l.addEventListener('load', on); });
+const APP = 'teo';
+const LAB_APP_URL = 'https://claude.ai/artifact/FkPjyEeqn7ZdgSgyFjdTyD';
 /* ---- lib.js ---- */
 'use strict';
 /* ============================================================
@@ -7229,8 +7233,20 @@ const LX = (() => {
 const LUI = { p: 0, v: {}, oc: 'Todas', ocur: -1, oshow: false };
 const PREVIOS = [['1', 'Centrales eléctricas', '4 máquinas del video; principio de generación; 3 magnitudes que permiten generar; influencia de la turbina'], ['2', 'Fundamentos de electricidad', 'Circuito para medir resistencias; criterios de precisión de un instrumento y su relación'], ['3', 'Transformador (oral)', 'Explique el funcionamiento del transformador'], ['4', 'Ensayo de cortocircuito', 'Circuito del ensayo de cortocircuito; procedimiento del ensayo de vacío'], ['5', 'Conexiones (práctico)', 'Conexiones delta–estrella de transformadores trifásicos'], ['6', 'Polaridad (oral)', 'Polaridad en CA y CC'], ['7', 'Máquinas asincrónicas', 'Tipos de máquinas asincrónicas; identificar la máquina']];
 function labDays(d) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 864e5); }
+/* simulador solo de laboratorio (APP = 'lab'): tres partes, cada una con sus pestañas */
+const LAB_SEC = {
+  teo: ['Teoría', 'El examen teórico: conceptos, circuitos pedidos por escrito, placas y bornes, oral y previos.', [['lt', 'labo-teo', 'Preguntas'], ['pla', 'labo-placas', 'Placas y bornes'], ['oral', 'labo-oral', 'Oral y previos']]],
+  pra: ['Práctica', 'El examen de cálculo: problemas con datos de placa o de ensayo, resueltos paso a paso.', [['lc', 'labo-pra', 'Problemas'], ['pro', 'labo-prob', 'Calculadoras']]],
+  arm: ['Armado', 'El examen práctico: conexiones y armado en las máquinas, con instrumentos y cables numerados.', [['prc', 'labo-arm', 'Armar y medir'], ['con', 'labo-conex', 'Tablero'], ['nor', 'labo-norma', 'Circuitos'], ['dib', 'labo-dib', 'Dibujar'], ['lpr', 'labo-armq', 'Preguntas']]]
+};
+const LAB_SEC_OF = { lt: 'teo', pla: 'teo', oral: 'teo', lc: 'pra', pro: 'pra', prc: 'arm', con: 'arm', nor: 'arm', dib: 'arm', lpr: 'arm' };
 function labHead(cur) {
   const dp = labDays(LAB_DATES.parcial), df = labDays(LAB_DATES.final), cd = n => n > 1 ? 'en ' + n + ' días' : n === 1 ? 'mañana' : n === 0 ? 'hoy' : 'ya pasó';
+  if (typeof APPK !== 'undefined' && APPK === 'lab') {
+    const when = 'Final de lab: <b>lunes 14 dic</b> (' + cd(df) + ')', sec = LAB_SEC[LAB_SEC_OF[cur]];
+    if (!sec) return '<div class="stack" style="gap:8px"><div class="eyebrow">Laboratorio · L.MEC 314 · Ing. Juan Fuentes Sotomayor</div><h1>Laboratorio de máquinas</h1><p class="small muted" style="margin:0">' + when + '</p></div>';
+    return '<div class="stack" style="gap:8px"><div class="eyebrow">Laboratorio · ' + sec[0] + '</div><h1>' + sec[0] + '</h1><p class="small muted" style="margin:0">' + sec[1] + ' ' + when + '.</p><div class="labtabs">' + tabs(sec[2], cur) + '</div></div>';
+  }
   return '<div class="stack" style="gap:8px"><div class="eyebrow">Laboratorio · L.MEC 314 · Ing. Juan Fuentes Sotomayor</div><h1>Laboratorio de máquinas</h1>' +
     '<p class="small muted" style="margin:0">2.º parcial de lab: <b>lunes 23 nov</b> (adelantado, ' + cd(dp) + ') · Final de lab: <b>lunes 14 dic</b> (' + cd(df) + ')</p>' +
     tabs([['teo', 'labo', 'Exámenes'], ['prc', 'labo-prac', 'Examen práctico'], ['pro', 'labo-prob', 'Cálculo'], ['nor', 'labo-norma', 'Circuitos'], ['con', 'labo-conex', 'Conexiones'], ['dib', 'labo-dib', 'Dibujar de memoria'], ['pla', 'labo-placas', 'Placas y bornes']], cur) + '</div>';
@@ -7334,27 +7350,50 @@ function vLaboDib() {
   return h;
 }
 function oralPool() { return ORAL.map((c, i) => i).filter(i => LUI.oc === 'Todas' || ORAL[i][0] === LUI.oc); }
-function vLaboTeo() {
-  const LQ = LABQ().sort((a, b) => b.fq.lab - a.fq.lab), dom = LQ.filter(q => mOf(q.id) === 3).length;
-  let h = labHead('teo');
-  h += '<section class="card stack"><div class="sec-h"><h2>Exámenes de laboratorio</h2><span class="small muted">cuestionario + problema, como en I-2026</span></div><p class="small">El examen de laboratorio tiene <b>tres partes</b>: <b>1)</b> teórico (conceptos), <b>2)</b> de cálculo y <b>3)</b> práctico (conexiones y armado de circuitos). Abajo están las preguntas de cada una, ordenadas por las veces que salieron.</p><p class="small muted">El parcial y el final de I-2026 repitieron casi las mismas preguntas: los cuatro circuitos con bornes IEC, el cuadro de características y el problema del motor.</p><div class="row"><button class="btn pri" data-act="lab-sim">Simulacro del 2.º parcial de lab · 90 min</button><a class="btn" href="#labo-dib">Dibujar de memoria</a></div><p class="small muted" style="margin:0">El simulacro trae una pregunta de cada tema del cronograma (polaridad y grupos, alternador, motor de inducción, máquinas de CC, cuadros y circuitos) y un problema; salen más las que más se tomaron.</p></section>';
-  h += '<section class="stack"><div class="cards">' + EXAMS.filter(e => e.kind === 'lab').map(exCard).join('') + '</div></section>';
-  const ROT = LAB_ROT, LQf = LUI.lr === 'all' ? LQ : LQ.filter(q => ROT.indexOf(q.id) >= 0);
-  const CALC = LAB_CALC, LT = LQf.filter(q => partOf(q) === 'teo'), LC = LQf.filter(q => partOf(q) === 'pra' && CALC.indexOf(q.id) >= 0), LPr = LQf.filter(q => partOf(q) === 'pra' && CALC.indexOf(q.id) < 0), domOf = a => a.filter(q => mOf(q.id) === 3).length;
-  h += '<div class="seg" role="group" aria-label="Qué preguntas mostrar"><button class="' + (LUI.lr !== 'all' ? 'on' : '') + '" data-act="lab-lr" data-v="rot">2.º parcial de lab</button><button class="' + (LUI.lr === 'all' ? 'on' : '') + '" data-act="lab-lr" data-v="all">Todo el laboratorio</button></div>';
-  h += '<section class="card stack"><div class="sec-h"><h2>1 · Examen teórico (conceptos)</h2><span class="small muted">' + domOf(LT) + ' de ' + LT.length + ' dominadas</span></div><p class="small muted" style="margin:0">Ordenadas por las veces que salieron (exámenes de lab reales y previos). El 2.º parcial (cronograma del 28.09 al 30.11) entra con polaridad, tipos y grupos de conexión, máquinas rotativas, alternador, motor de inducción y máquinas de CC. Practica también el examen oral y los previos de más abajo.</p><div class="qlist">' + LT.map(qRow).join('') + '</div></section>';
-  h += '<section class="card stack"><div class="sec-h"><h2>2 · Examen de cálculo</h2><span class="small muted">' + domOf(LC) + ' de ' + LC.length + ' dominadas</span></div><p class="small muted" style="margin:0">Problemas con datos de placa o de ensayo. En «Cálculo» cambias los datos y el procedimiento se rehace solo.</p><div class="qlist">' + LC.map(qRow).join('') + '</div><div class="row"><a class="btn sm pri" href="#labo-prob">Calculadoras paso a paso</a></div></section>';
-  h += '<section class="card stack"><div class="sec-h"><h2>3 · Examen práctico: conexiones y armado</h2><span class="small muted">' + domOf(LPr) + ' de ' + LPr.length + ' dominadas</span></div><p class="small muted" style="margin:0">Dibujar los circuitos con sus bornes según norma y armarlos en las máquinas. Los circuitos también se piden por escrito en el teórico.</p><div class="qlist">' + LPr.map(qRow).join('') + '</div><div class="row"><a class="btn sm pri" href="#labo-norma">Circuitos según norma</a><a class="btn sm" href="#labo-conex">Conexiones (tablero del laboratorio)</a><a class="btn sm" href="#labo-dib">Dibujar de memoria</a></div></section>';
+/* piezas del apartado de laboratorio: las usan la vista combinada (vLaboTeo) y el simulador solo de laboratorio */
+function labParts() {
+  const LQ = LABQ().sort((a, b) => b.fq.lab - a.fq.lab), LQf = LUI.lr === 'all' ? LQ : LQ.filter(q => LAB_ROT.indexOf(q.id) >= 0);
+  return {
+    LT: LQf.filter(q => partOf(q) === 'teo'),
+    LC: LQf.filter(q => partOf(q) === 'pra' && LAB_CALC.indexOf(q.id) >= 0),
+    LPr: LQf.filter(q => partOf(q) === 'pra' && LAB_CALC.indexOf(q.id) < 0),
+    domOf: a => a.filter(q => mOf(q.id) === 3).length
+  };
+}
+const labSecIntro = solo => '<section class="card stack"><div class="sec-h"><h2>Exámenes de laboratorio</h2><span class="small muted">cuestionario + problema, como en I-2026</span></div><p class="small">El examen de laboratorio tiene <b>tres partes</b>: <b>1)</b> teórico (conceptos), <b>2)</b> de cálculo y <b>3)</b> práctico (conexiones y armado de circuitos). ' + (solo ? 'Cada parte tiene su pestaña abajo: <b>Teoría</b>, <b>Práctica</b> y <b>Armado</b>, con las preguntas ordenadas por las veces que salieron.' : 'Abajo están las preguntas de cada una, ordenadas por las veces que salieron.') + '</p><p class="small muted">El parcial y el final de I-2026 repitieron casi las mismas preguntas: los cuatro circuitos con bornes IEC, el cuadro de características y el problema del motor.</p><div class="row"><button class="btn pri" data-act="lab-sim">Simulacro del 2.º parcial de lab · 90 min</button><a class="btn" href="#labo-dib">Dibujar de memoria</a></div><p class="small muted" style="margin:0">El simulacro trae una pregunta de cada tema del cronograma (polaridad y grupos, alternador, motor de inducción, máquinas de CC, cuadros y circuitos) y un problema; salen más las que más se tomaron.</p></section>';
+const labSecSheets = () => '<section class="stack"><div class="cards">' + EXAMS.filter(e => e.kind === 'lab').map(exCard).join('') + '</div></section>';
+const labSegLR = () => '<div class="seg" role="group" aria-label="Qué preguntas mostrar"><button class="' + (LUI.lr !== 'all' ? 'on' : '') + '" data-act="lab-lr" data-v="rot">2.º parcial de lab</button><button class="' + (LUI.lr === 'all' ? 'on' : '') + '" data-act="lab-lr" data-v="all">Todo el laboratorio</button></div>';
+const labSecT = (P, solo) => '<section class="card stack"><div class="sec-h"><h2>1 · Examen teórico (conceptos)</h2><span class="small muted">' + P.domOf(P.LT) + ' de ' + P.LT.length + ' dominadas</span></div><p class="small muted" style="margin:0">Ordenadas por las veces que salieron (exámenes de lab reales y previos). El 2.º parcial (cronograma del 28.09 al 30.11) entra con polaridad, tipos y grupos de conexión, máquinas rotativas, alternador, motor de inducción y máquinas de CC. ' + (solo ? 'Practica también el examen oral y los previos en «Oral y previos».' : 'Practica también el examen oral y los previos de más abajo.') + '</p><div class="qlist">' + P.LT.map(qRow).join('') + '</div></section>';
+const labSecC = P => '<section class="card stack"><div class="sec-h"><h2>2 · Examen de cálculo</h2><span class="small muted">' + P.domOf(P.LC) + ' de ' + P.LC.length + ' dominadas</span></div><p class="small muted" style="margin:0">Problemas con datos de placa o de ensayo. En las calculadoras paso a paso cambias los datos y el procedimiento se rehace solo.</p><div class="qlist">' + P.LC.map(qRow).join('') + '</div><div class="row"><a class="btn sm pri" href="#labo-prob">Calculadoras paso a paso</a></div></section>';
+const labSecP = P => '<section class="card stack"><div class="sec-h"><h2>3 · Examen práctico: conexiones y armado</h2><span class="small muted">' + P.domOf(P.LPr) + ' de ' + P.LPr.length + ' dominadas</span></div><p class="small muted" style="margin:0">Dibujar los circuitos con sus bornes según norma y armarlos en las máquinas. Los circuitos también se piden por escrito en el teórico.</p><div class="qlist">' + P.LPr.map(qRow).join('') + '</div><div class="row"><a class="btn sm pri" href="#labo-norma">Circuitos según norma</a><a class="btn sm" href="#labo-conex">Conexiones (tablero del laboratorio)</a><a class="btn sm" href="#labo-dib">Dibujar de memoria</a></div></section>';
+function labSecOral() {
   const pool = oralPool(), known = pool.filter(i => S.oral && S.oral[i]).length, left = pool.filter(i => !(S.oral && S.oral[i]));
   if (LUI.ocur < 0 || left.indexOf(LUI.ocur) < 0) { LUI.ocur = left.length ? pick(left) : -1; LUI.oshow = false; }
-  h += '<section class="card stack"><div class="sec-h"><h2>Examen oral y previos</h2><span class="small muted">sabidas ' + known + ' de ' + pool.length + '</span></div><div class="chips">' + ORAL_CATS.map(c => '<button class="chip' + (LUI.oc === c ? ' on' : '') + '" data-act="lab-oc" data-v="' + c + '">' + c + '</button>').join('') + '</div>';
+  let h = '<section class="card stack"><div class="sec-h"><h2>Examen oral y previos</h2><span class="small muted">sabidas ' + known + ' de ' + pool.length + '</span></div><div class="chips">' + ORAL_CATS.map(c => '<button class="chip' + (LUI.oc === c ? ' on' : '') + '" data-act="lab-oc" data-v="' + c + '">' + c + '</button>').join('') + '</div>';
   if (LUI.ocur < 0) h += '<p>Ya respondiste todas las de este grupo.</p><div class="row"><button class="btn" data-act="lab-oreset">Empezar de nuevo</button></div>';
   else { const c = ORAL[LUI.ocur]; h += '<div class="fc" style="cursor:default"><div class="meta">' + esc(c[0]) + '</div><div class="front">' + fmtFront(c[1]) + '</div>' + (LUI.oshow ? '<div class="back">' + fmtFront(c[2]) + '</div>' : '') + '</div>' + (LUI.oshow ? '<div class="row"><button class="btn ok" data-act="lab-oknow">La sabía</button><button class="btn" data-act="lab-oagain">Repasar después</button></div>' : '<div class="row"><button class="btn pri" data-act="lab-oshow">Ver respuesta</button><button class="btn ghost" data-act="lab-oagain">Otra</button></div>'); }
-  h += '</section>';
-  h += '<section class="card stack"><h2>Exámenes previos (antes de cada práctica)</h2>' + tbl(['N.º', 'Tema', 'Preguntas', 'Respuesta'], PREVIOS.map((r, i) => r.concat(QBY[PREV_Q[i]] ? ['<a href="#q-' + PREV_Q[i] + '">' + esc(QBY[PREV_Q[i]].short) + ' →</a>'] : ['—']))) + '<p class="small muted">El docente suele preguntar en el previo la primera pregunta del cuestionario de la práctica que toca.</p></section>';
-  h += '<section class="card stack"><h2>Cómo se califica</h2><p class="small">Trabajos a investigar <b>15 %</b> · informes <b>30 %</b> · parciales <b>30 %</b> · final <b>25 %</b>. Aprobar el laboratorio es requisito para aprobar la teoría.</p><p class="small"><b>Informe:</b> objetivos (mínimo tres, distintos a los de la guía), teoría ampliada, materiales con sus datos de placa, datos con el pro-limpio firmado, cálculos y gráficas, al menos seis conclusiones, recomendaciones y cuestionario.</p></section>';
-  return h;
+  return h + '</section>';
 }
+const labSecPrev = () => '<section class="card stack"><h2>Exámenes previos (antes de cada práctica)</h2>' + tbl(['N.º', 'Tema', 'Preguntas', 'Respuesta'], PREVIOS.map((r, i) => r.concat(QBY[PREV_Q[i]] ? ['<a href="#q-' + PREV_Q[i] + '">' + esc(QBY[PREV_Q[i]].short) + ' →</a>'] : ['—']))) + '<p class="small muted">El docente suele preguntar en el previo la primera pregunta del cuestionario de la práctica que toca.</p></section>';
+const labSecCalif = () => '<section class="card stack"><h2>Cómo se califica</h2><p class="small">Trabajos a investigar <b>15 %</b> · informes <b>30 %</b> · parciales <b>30 %</b> · final <b>25 %</b>. Aprobar el laboratorio es requisito para aprobar la teoría.</p><p class="small"><b>Informe:</b> objetivos (mínimo tres, distintos a los de la guía), teoría ampliada, materiales con sus datos de placa, datos con el pro-limpio firmado, cálculos y gráficas, al menos seis conclusiones, recomendaciones y cuestionario.</p></section>';
+function vLaboTeo() {
+  const P = labParts();
+  return labHead('teo') + labSecIntro(false) + labSecSheets() + labSegLR() + labSecT(P, false) + labSecC(P) + labSecP(P) + labSecOral() + labSecPrev() + labSecCalif();
+}
+/* ---------- simulador solo de laboratorio: Exámenes · Teoría · Práctica · Armado ---------- */
+function vLabExams() {
+  const P = labParts(), part = (to, n, t, d, L) => '<a class="todo" href="#' + to + '" style="text-decoration:none;color:inherit"><span class="ck" aria-hidden="true" style="color:var(--acc);border-color:var(--acc)">' + n + '</span><span><b>' + t + '</b><span>' + d + ' · dominadas ' + P.domOf(L) + ' de ' + L.length + '</span></span><span class="go" style="flex:none;white-space:nowrap">Abrir →</span></a>';
+  return labHead('') + labSecIntro(true) +
+    '<section class="stack"><div class="sec-h"><h2>Las tres partes</h2><span class="small muted">' + (LUI.lr === 'all' ? 'todo el laboratorio' : '2.º parcial de lab') + '</span></div><div class="today">' +
+    part('labo-teo', '1', 'Teoría', P.LT.length + ' preguntas de conceptos, placas y bornes, oral y previos', P.LT) +
+    part('labo-pra', '2', 'Práctica', P.LC.length + ' problemas de cálculo y sus calculadoras paso a paso', P.LC) +
+    part('labo-arm', '3', 'Armado', 'Armar y medir en 5 minutos, tablero, circuitos según norma y ' + P.LPr.length + ' preguntas', P.LPr) +
+    '</div></section>' + labSecSheets() + labSecCalif();
+}
+function vLabTeoria() { const P = labParts(); return labHead('lt') + labSegLR() + labSecT(P, true); }
+function vLabPractica() { const P = labParts(); return labHead('lc') + labSegLR() + labSecC(P); }
+function vLabArmado() { const P = labParts(); return labHead('lpr') + labSegLR() + labSecP(P); }
+function vLaboOral() { return labHead('oral') + labSecOral() + labSecPrev(); }
 function vLaboProb() {
   const P = PROBS[LUI.p], v = LUI.v[P.id] || (LUI.v[P.id] = P.inputs.reduce((o, x) => { o[x[0]] = x[2]; return o; }, {}));
   let h = labHead('pro');
@@ -10947,21 +10986,50 @@ const ICON = {
 };
 ICON.labo = ICON.lab;
 ICON.teoria = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
-const NAV = [['inicio', 'Inicio'], ['examenes', 'Exámenes'], ['preguntas', 'Preguntas'], ['teoria', 'Teoría'], ['devanados', 'Práctica'], ['labo', 'Laboratorio', 'Lab'], ['repaso', 'Repaso']];
+/* Un mismo código arma tres simuladores: el combinado (APP sin definir), el de la materia de teoría (APP = 'teo',
+   solo exámenes) y el de la materia de laboratorio (APP = 'lab': exámenes, teoría, práctica y armado).
+   build.ps1 antepone «const APP = '…';» al armar cada uno. */
+const APPK = typeof APP !== 'undefined' ? APP : 'full';
+const APP_URL = { teo: 'https://claude.ai/artifact/D7wJM4eqVdfctpxahs6h5y', lab: (typeof LAB_APP_URL !== 'undefined' ? LAB_APP_URL : '') };
+ICON['labo-teo'] = ICON.teoria;
+ICON['labo-pra'] = '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h1M11.5 11h1M14.5 11h1M8.5 14.5h1M11.5 14.5h1M14.5 14.5h1M8.5 18h1M11.5 18h1M14.5 18h1"/></svg>';
+ICON['labo-arm'] = '<svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg>';
+const NAV = APPK === 'lab' ? [['labo', 'Exámenes'], ['labo-teo', 'Teoría'], ['labo-pra', 'Práctica'], ['labo-arm', 'Armado']]
+  : APPK === 'teo' ? [['inicio', 'Inicio'], ['examenes', 'Exámenes'], ['preguntas', 'Preguntas'], ['teoria', 'Teoría'], ['devanados', 'Práctica'], ['repaso', 'Repaso']]
+    : [['inicio', 'Inicio'], ['examenes', 'Exámenes'], ['preguntas', 'Preguntas'], ['teoria', 'Teoría'], ['devanados', 'Práctica'], ['labo', 'Laboratorio', 'Lab'], ['repaso', 'Repaso']];
 function shell() {
   const links = sh => NAV.map(([h, l, s]) => '<a href="#' + h + '" data-nav="' + h + '">' + ICON[h] + '<span>' + (sh && s ? s : l) + '</span></a>').join('');
-  return '<div class="app"><nav class="rail" aria-label="Secciones"><div class="logo"><span id="logomode">' + MODES[MODE].name + '</span><small>MEC 314 · Máquinas Eléctricas</small></div>' + links(false) + '</nav>' +
-    '<main><header class="topbar"><div class="wrap"><div class="brand"><b>MEC 314</b><span id="brandmode">Simulador · ' + MODES[MODE].name + '</span></div><span class="pill" id="cdpill"></span><span class="sync" id="syncdot" title="Guardado en este dispositivo"></span></div></header><div class="wrap"><div class="view" id="view"></div></div></main>' +
+  const logo = APPK === 'lab' ? '<span id="logomode">Laboratorio</span><small>L.MEC 314 · Máquinas Eléctricas</small>' : '<span id="logomode">' + MODES[MODE].name + '</span><small>MEC 314 · ' + (APPK === 'teo' ? 'Teoría' : 'Máquinas Eléctricas') + '</small>';
+  const brand = APPK === 'lab' ? '<b>LAB MEC 314</b><span id="brandmode">Laboratorio de máquinas</span>' : '<b>MEC 314</b><span id="brandmode">' + (APPK === 'teo' ? 'Teoría' : 'Simulador') + ' · ' + MODES[MODE].name + '</span>';
+  return '<div class="app"><nav class="rail" aria-label="Secciones"><div class="logo">' + logo + '</div>' + links(false) + '</nav>' +
+    '<main><header class="topbar"><div class="wrap"><div class="brand">' + brand + '</div><span class="pill" id="cdpill"></span><span class="sync" id="syncdot" title="Guardado en este dispositivo"></span></div></header><div class="wrap"><div class="view" id="view"></div></div></main>' +
     '<nav class="tabbar" aria-label="Secciones">' + links(true) + '</nav></div>';
+}
+/* a dónde vuelve el que termina o abandona un examen */
+const exHome = () => APPK === 'lab' ? 'labo' : 'examenes';
+/* sección del simulador de laboratorio a la que pertenece una ruta */
+function labSecOf(h) {
+  if (h.startsWith('q-')) { const q = QBY[h.slice(2)]; if (!q || q.block !== 'lab') return 'labo'; return partOf(q) === 'teo' ? 'labo-teo' : LAB_CALC.indexOf(q.id) >= 0 ? 'labo-pra' : 'labo-arm'; }
+  if (['labo-teo', 'labo-placas', 'labo-oral'].indexOf(h) >= 0) return 'labo-teo';
+  if (['labo-pra', 'labo-prob'].indexOf(h) >= 0) return 'labo-pra';
+  if (['labo-arm', 'labo-armq', 'labo-prac', 'labo-conex', 'labo-norma', 'labo-dib'].indexOf(h) >= 0) return 'labo-arm';
+  return 'labo';
+}
+/* aviso cuando se abre una ruta de la otra materia */
+function vOther(k) {
+  const u = APP_URL[k], name = k === 'lab' ? 'Laboratorio' : 'Teoría';
+  return '<section class="card stack"><div class="eyebrow">MEC 314</div><h1>Esto está en el simulador de ' + name + '</h1><p class="muted">' + (k === 'lab' ? 'El laboratorio (teoría, práctica y armado) tiene ahora su propio simulador.' : 'Los exámenes de teoría tienen su propio simulador.') + '</p>' +
+    (u ? '<div class="row"><a class="btn pri" href="' + u + '" target="_blank" rel="noopener">Abrir el simulador de ' + name + '</a></div>' : '') + '<div class="row"><a class="btn" href="#' + (APPK === 'lab' ? 'labo' : 'inicio') + '">Volver al inicio</a></div></section>';
 }
 function modeSeg() {
   return '<div class="seg" role="tablist" aria-label="Examen">' + MODE_ORDER.map(m => '<button class="' + (MODE === m ? 'on' : '') + '" data-act="mode" data-m="' + m + '" role="tab" aria-selected="' + (MODE === m) + '"' + (MODES[m].seg ? ' title="' + MODES[m].name + '"' : '') + '>' + (MODES[m].seg || MODES[m].name) + '</button>').join('') + '</div>';
 }
 function updShell() {
+  if (APPK === 'lab') { document.title = 'Laboratorio MEC 314'; return; }
   const a = $('#logomode'), b = $('#brandmode');
   if (a) a.textContent = MODES[MODE].name;
-  if (b) b.textContent = 'Simulador · ' + MODES[MODE].name;
-  document.title = 'Simulador MEC 314 · ' + MODES[MODE].name;
+  if (b) b.textContent = (APPK === 'teo' ? 'Teoría' : 'Simulador') + ' · ' + MODES[MODE].name;
+  document.title = (APPK === 'teo' ? 'Teoría MEC 314 · ' : 'Simulador MEC 314 · ') + MODES[MODE].name;
 }
 function banner() {
   if (!RUN) return '';
@@ -10982,7 +11050,8 @@ function footer() {
   return '<section class="stack"><div class="row small muted"><span class="sync' + (SYNC.status === 'on' ? ' on' : '') + '"></span><span class="synclabel grow">' + SYNC.label() + '</span>' +
     (UI.confirmReset ? '' : '<button class="btn sm ghost" data-act="reset">Reiniciar progreso</button>') + '</div>' +
     (UI.confirmReset ? '<div class="confirm"><span class="grow">Se borran tus notas, tarjetas e historial en todos tus dispositivos. ¿Seguro?</span><button class="btn sm" data-act="reset-no">Cancelar</button><button class="btn sm pri" data-act="reset-yes">Sí, borrar</button></div>' : '') +
-    '<p class="foot">Armado con el texto y los apuntes de clase del Ing. Eduardo Vía (hasta el arranque de motores de inducción), tus guías y solucionarios y las hojas reales del 1.er y 2.º parcial, del recuperatorio, de los finales y del 2T (II/2026); en el laboratorio, el examen práctico armado con tu hoja «Conexión máquinas verdes». Versión 29.</p></section>';
+    '<p class="foot">' + (APPK === 'lab' ? 'Laboratorio de máquinas (L.MEC 314): armado con el libro y las clases del Ing. Juan Fuentes Sotomayor, la guía de prácticas, las hojas reales de exámenes de laboratorio y tu hoja «Conexión máquinas verdes». Los exámenes de teoría están en el simulador de Teoría. Versión 30.'
+      : 'Armado con el texto y los apuntes de clase del Ing. Eduardo Vía (hasta el arranque de motores de inducción), tus guías y solucionarios y las hojas reales del 1.er y 2.º parcial, del recuperatorio, de los finales y del 2T (II/2026)' + (APPK === 'teo' ? '. El laboratorio tiene su propio simulador. Versión 30.' : '; en el laboratorio, el examen práctico armado con tu hoja «Conexión máquinas verdes». Versión 30.')) + '</p></section>';
 }
 
 /* ---------- nota estimada y plan del día ---------- */
@@ -11106,8 +11175,8 @@ function vCorr() {
     h += '<div class="err"><b>Errores que bajan puntos</b><ul>' + q.errors.map(e => '<li>' + fmtFront(e) + '</li>').join('') + '</ul></div></article>';
   });
   h += '<section class="card stack">' + (RUN.saved ?
-    '<p><b>Resultado guardado.</b> Cada pregunta quedó marcada según tu puntaje.</p><div class="row"><button class="btn pri" data-act="run-close" data-to="examenes">Otro examen</button><button class="btn" data-act="run-close" data-to="preguntas">Ver preguntas</button></div>' :
-    '<div class="row"><button class="btn pri" data-act="run-save">Guardar resultado</button><button class="btn ghost" data-act="run-close" data-to="examenes">Salir sin guardar</button></div><p class="small muted">Al guardar, cada pregunta queda como «Dominada» (17 a 20), «Repasar» (11 a 16) o «No la sé» (menos de 11).</p>') + '</section>';
+    '<p><b>Resultado guardado.</b> Cada pregunta quedó marcada según tu puntaje.</p><div class="row"><button class="btn pri" data-act="run-close" data-to="' + exHome() + '">Otro examen</button><button class="btn" data-act="run-close" data-to="' + (APPK === 'lab' ? 'labo-teo' : 'preguntas') + '">Ver preguntas</button></div>' :
+    '<div class="row"><button class="btn pri" data-act="run-save">Guardar resultado</button><button class="btn ghost" data-act="run-close" data-to="' + exHome() + '">Salir sin guardar</button></div><p class="small muted">Al guardar, cada pregunta queda como «Dominada» (17 a 20), «Repasar» (11 a 16) o «No la sé» (menos de 11).</p>') + '</section>';
   return h;
 }
 
@@ -11136,7 +11205,9 @@ function qSeen(q) {
   return f ? 'Salió ' + f + (f === 1 ? ' vez ' : ' veces ') + en : 'Del temario: también entra';
 }
 function vQuestion(q) {
-  let h = '<div class="row">' + (q.block === 'lab' ? '<a class="btn ghost sm" href="#labo">← Laboratorio</a>' : '<a class="btn ghost sm" href="#preguntas">← Preguntas</a>') + '</div>';
+  const ls = APPK === 'lab' && q.block === 'lab' ? labSecOf('q-' + q.id) : '';
+  const back = q.block !== 'lab' ? ['preguntas', 'Preguntas'] : APPK === 'lab' ? [ls === 'labo-arm' ? 'labo-armq' : ls, { 'labo-teo': 'Teoría', 'labo-pra': 'Práctica', 'labo-arm': 'Armado' }[ls] || 'Exámenes'] : ['labo', 'Laboratorio'];
+  let h = '<div class="row"><a class="btn ghost sm" href="#' + back[0] + '">← ' + back[1] + '</a></div>';
   h += '<section class="card stack"><div class="row">' + '<span class="tag">' + BLOCKS[q.block] + '</span><span class="row" style="gap:8px">' + freqHTML(fqOf(q)) + '<span class="small muted" style="white-space:nowrap">' + qSeen(q) + '</span></span>' + stChip(q.id) + '</div><h1 style="font-size:clamp(1.7rem,4.5vw,2.3rem)">' + esc(q.title) + '</h1>' +
     '<div class="stack" style="gap:8px">' + q.asked.map(a => '<div class="small"><span class="tag">' + esc(a.src) + '</span> ' + esc(a.text) + '</div>').join('') + '</div>' +
     '<p class="small" style="margin:0"><span class="tag">' + (partOf(q) === 'pra' ? 'Parte práctica' : 'Parte teórica') + '</span>' + (q.src && q.src.length ? ' Está en ' + q.src.length + (q.src.length === 1 ? ' hoja real' : ' hojas reales') + ' del banco: ' + Object.keys(REAL_KINDS).map(k => { const n = q.src.filter(s => s[0] === k).length; return n ? REAL_KINDS[k] + ' ×' + n : ''; }).filter(Boolean).join(' · ') + '.' : '') + '</p>' +
@@ -11247,18 +11318,30 @@ function vRep() {
 let CUR = '';
 function go(h) { if (location.hash.slice(1) === h) route(false); else location.hash = h; }
 function setNav(h) {
-  const base = h.startsWith('q-') ? (QBY[h.slice(2)] && QBY[h.slice(2)].block === 'lab' ? 'labo' : 'preguntas') : h.startsWith('teo') ? 'teoria' : h.startsWith('labo') ? 'labo' : h.startsWith('lab') ? 'devanados' : (h === 'indice-horario' || h === 'construir') ? 'devanados' : (h === 'vf' || h === 'figuras') ? 'repaso' : (h === 'rendir' || h === 'correccion') ? 'examenes' : h;
+  const base = APPK === 'lab' ? labSecOf(h) : h.startsWith('q-') ? (QBY[h.slice(2)] && QBY[h.slice(2)].block === 'lab' ? 'labo' : 'preguntas') : h.startsWith('teo') ? 'teoria' : h.startsWith('labo') ? 'labo' : h.startsWith('lab') ? 'devanados' : (h === 'indice-horario' || h === 'construir') ? 'devanados' : (h === 'vf' || h === 'figuras') ? 'repaso' : (h === 'rendir' || h === 'correccion') ? 'examenes' : h;
   $$('[data-nav]').forEach(a => { const on = a.dataset.nav === base; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const cd = countdown(), p = $('#cdpill');
+  const cd = APPK === 'lab' ? (() => { const n = labDays(LAB_DATES.final); return { txt: n > 1 ? 'Final de lab en ' + n + ' días' : n === 1 ? 'Final de lab mañana' : n === 0 ? 'Hoy es el final de lab' : 'El final de lab ya pasó', hot: n >= 0 && n <= 3 }; })() : countdown(), p = $('#cdpill');
   if (p) { p.textContent = cd.txt; p.className = 'pill' + (cd.hot ? ' hot' : ''); }
 }
 function route(keep) {
-  let h = (location.hash || '#inicio').slice(1) || 'inicio';
-  let html;
-  if (h === 'rendir' && !(RUN && !RUN.done)) h = RUN && RUN.done ? 'correccion' : 'examenes';
-  if (h === 'correccion' && !(RUN && RUN.done)) h = 'examenes';
+  const home = APPK === 'lab' ? 'labo' : 'inicio';
+  let h = (location.hash || '#' + home).slice(1) || home;
+  let html, other = false;
+  if (h === 'rendir' && !(RUN && !RUN.done)) h = RUN && RUN.done ? 'correccion' : (APPK === 'lab' ? 'labo' : 'examenes');
+  if (h === 'correccion' && !(RUN && RUN.done)) h = APPK === 'lab' ? 'labo' : 'examenes';
   if (h === 'teo-quiz' && !(UI.tz && UI.tz.list && UI.tz.list.length)) h = 'teoria';
-  if (h === 'inicio') html = vHome();
+  /* cada simulador muestra solo su materia; las rutas de la otra llevan a un aviso con el enlace */
+  const isLab = h.startsWith('labo') || (h.startsWith('q-') && QBY[h.slice(2)] && QBY[h.slice(2)].block === 'lab');
+  const shared = h === 'rendir' || h === 'correccion';
+  if (APPK === 'lab' && !isLab && !shared) { html = vOther('teo'); other = true; }
+  else if (APPK === 'teo' && isLab) { html = vOther('lab'); other = true; }
+  else if (APPK === 'lab' && h === 'labo') html = vLabExams();
+  else if (APPK === 'lab' && h === 'labo-teo') html = vLabTeoria();
+  else if (APPK === 'lab' && h === 'labo-pra') html = vLabPractica();
+  else if (APPK === 'lab' && h === 'labo-arm') html = vLaboPrac();
+  else if (APPK === 'lab' && h === 'labo-armq') html = vLabArmado();
+  else if (APPK === 'lab' && h === 'labo-oral') html = vLaboOral();
+  else if (h === 'inicio') html = vHome();
   else if (h === 'teoria') html = vTeo();
   else if (h === 'teo-quiz') html = vTeoQuiz();
   else if (h.startsWith('teo-') && QBY[h.slice(4)] && TEOQ[h.slice(4)]) html = vTeoTop(QBY[h.slice(4)]);
@@ -11282,6 +11365,7 @@ function route(keep) {
   else if (h.startsWith('lab-') && LAB.LIST.some(x => x[0] === h.slice(4))) html = LAB.view(h.slice(4));
   else if (h === 'rendir') html = vRun();
   else if (h === 'correccion') html = vCorr();
+  else if (APPK === 'lab') { h = 'labo'; html = vLabExams(); }
   else { h = 'inicio'; html = vHome(); }
   const view = $('#view');
   if (!view) return;
@@ -11290,7 +11374,8 @@ function route(keep) {
   setNav(h);
   SYNC.set(SYNC.status);
   if (!keep) window.scrollTo(0, 0);
-  if (h !== 'teo-quiz') TEO.stop();
+  if (h !== 'teo-quiz' || other) TEO.stop();
+  if (other) return;
   if (h === 'inicio') startEmblem();
   else if (h === 'teo-quiz') TEO.mount();
   else if (h.startsWith('lab-')) LAB.mount(h.slice(4));
@@ -11332,7 +11417,7 @@ const ACT = {
   'run-finish': () => finishRun(false),
   'run-abandon': () => { UI.confirmAbandon = true; render(); },
   'abandon-no': () => { UI.confirmAbandon = false; render(); },
-  'abandon-yes': () => { UI.confirmAbandon = false; RUN = null; saveRun(); go('examenes'); },
+  'abandon-yes': () => { UI.confirmAbandon = false; RUN = null; saveRun(); go(exHome()); },
   draft: el => { const i = el.dataset.i, t = $('#dr' + i); UI.open[i] = true; if (t) { t.hidden = false; t.focus(); } },
   hint: el => { RUN.hints[el.dataset.i] = true; saveRun(); render(); },
   sketch: el => SK.open(+el.dataset.i),
@@ -11352,7 +11437,7 @@ const ACT = {
     S.hist = S.hist.slice(0, 60);
     save(); RUN.saved = true; saveRun(); toast('Resultado guardado: ' + runPct() + '/100'); render();
   },
-  'run-close': el => { RUN = null; saveRun(); go(el.dataset.to || 'examenes'); },
+  'run-close': el => { RUN = null; saveRun(); go(el.dataset.to || exHome()); },
   qf: el => { UI.qf = el.dataset.v; render(); },
   qs: el => { UI.qs = el.dataset.v; render(); },
   qp: el => { UI.qp = el.dataset.v; render(); },
