@@ -1,13 +1,8 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Laboratorio MEC 314</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" media="print" data-font>
 <style>
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: app shell — barra superior fija, una columna de lectura (máx. 940px), barra de pestañas abajo en el teléfono y riel lateral desde 900px */
 :root{
   --bg:#F1F3F7; --card:#FFFFFF; --sunk:#F6F7FA; --ink:#131B27; --ink2:#465266; --mute:#7F8A9C; --line:#DCE2EA;
@@ -111,6 +106,14 @@ main{flex:1;min-width:0;padding-left:max(16px,env(safe-area-inset-left,0px));pad
 .seg button.on{background:var(--card);color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
 .labtabs .seg{display:flex;flex-wrap:wrap}
 .labtabs .seg button{flex:1 1 auto;white-space:nowrap}
+.rp-h5{margin:12px 0 4px;font-size:.98rem;color:var(--ink2)}
+.rp-c .pr-b h4{margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.rp-gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.rp-gli{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--sunk)}
+.rp-gli h3{margin:0 0 6px;font-size:1.02rem}
+.rp-gli dl{margin:0;display:grid;grid-template-columns:minmax(82px,30%) 1fr;gap:4px 10px;font-size:.88rem}
+.rp-gli dt{color:var(--ink2);font-weight:600}
+.rp-gli dd{margin:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:.88rem;color:var(--ink2);cursor:pointer}
 .chip.on{border-color:var(--acc);color:var(--acc);background:var(--acc-weak)}
@@ -592,8 +595,6 @@ details.pr-c[open]>summary::after{transform:rotate(-135deg)}
 .lx-chart .pl{fill:none;stroke:var(--acc);stroke-width:2}
 .lx-chart .pt{fill:var(--acc);stroke:var(--card);stroke-width:1.5}
 </style>
-</head>
-<body>
 <div id="app"></div><noscript><p style="padding:16px">Este simulador necesita JavaScript.</p></noscript>
 <script>
 document.querySelectorAll('link[data-font]').forEach(l => { const on = () => { l.media = 'all'; }; if (l.sheet) on(); else l.addEventListener('load', on); });
@@ -2197,11 +2198,11 @@ FIG.lCurvasAlt = () => {
   let s = '';
   const X = i => 50 + 230 * i, Y = v => 210 - 170 * v;
   s += G.axes(50, 210, 330, 24, 'I_{exc}', '', { ys: 214 });
-  s += G.pl(G.pts(i => 0.06 + 1.05 * Math.tanh(1.6 * i), 0, 1.15, 80, X, Y), { c: 'acc', w: 2.6 }) + G.text(X(1.12), Y(1.02) - 12, 'E₀ = f(I_exc)', { a: 'end', size: 12, c: 'acc' });
+  s += G.pl(G.pts(i => 0.06 + 1.05 * Math.tanh(1.6 * i), 0, 1.15, 80, X, Y), { c: 'acc', w: 2.6 }) + G.text(X(1.12), Y(1.02) - 12, 'E₀ = f(I_{exc})', { a: 'end', size: 12, c: 'acc' });
   s += G.pl(G.pts(i => 0.06 + 1.62 * i, 0, 0.6, 2, X, Y), { c: 'mute', w: 1.2, dash: '5 4' }) + G.text(X(0.36), Y(0.7), 'recta del entrehierro', { a: 'end', size: 10.5, c: 'ink2' });
-  s += G.pl(G.pts(i => 0.72 * i, 0, 1.15, 2, X, Y), { c: 'b', w: 2.6 }) + G.text(X(1.15) + 4, Y(0.83), 'I_cc = f(I_exc)', { a: 'start', size: 12, c: 'b' });
+  s += G.pl(G.pts(i => 0.72 * i, 0, 1.15, 2, X, Y), { c: 'b', w: 2.6 }) + G.text(262, 124, 'I_{cc} = f(I_{exc})', { a: 'start', size: 12, c: 'b' });
   const i0 = 0.55; s += G.line(X(i0), 210, X(i0), Y(0.06 + 1.05 * Math.tanh(1.6 * i0)), 'ink2', 1, '3 3') + G.dot(X(i0), Y(0.06 + 1.05 * Math.tanh(1.6 * i0)), 3, 'acc') + G.dot(X(i0), Y(0.72 * i0), 3, 'b');
-  s += G.text(X(i0) + 6, Y(0.47), 'X_s = E₀/I_cc', { a: 'start', size: 11.5 }) + G.text(X(i0), 222, 'misma I_exc', { size: 10.5, c: 'ink2' });
+  s += G.text(X(i0) + 6, Y(0.47), 'X_s = E₀/I_{cc}', { a: 'start', size: 11.5 }) + G.text(X(i0), 222, 'misma I_{exc}', { size: 10.5, c: 'ink2' });
   s += G.text(56, Y(0.06) - 8, 'remanente', { a: 'start', size: 10.5, c: 'ink2' });
   s += G.text(470, 50, 'Vacío: I = 0, n = n_s', { size: 12, b: true, c: 'acc' }) + G.text(470, 70, 'curva de magnetización (codo de saturación)', { size: 11 });
   s += G.text(470, 110, 'Cortocircuito: U = 0, n = n_s', { size: 12, b: true, c: 'b' }) + G.text(470, 130, 'sale recta: el núcleo no se satura', { size: 11 }) + G.text(470, 146, '(la reacción de inducido desmagnetiza)', { size: 11 });
@@ -7236,9 +7237,9 @@ function labDays(d) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.
 const LAB_SEC = {
   teo: ['Teoría', 'El examen teórico: conceptos, circuitos pedidos por escrito, placas y bornes, oral y previos.', [['lt', 'labo-teo', 'Preguntas'], ['pla', 'labo-placas', 'Placas y bornes'], ['oral', 'labo-oral', 'Oral y previos']]],
   pra: ['Práctica', 'El examen de cálculo: problemas con datos de placa o de ensayo, resueltos paso a paso.', [['lc', 'labo-pra', 'Problemas'], ['pro', 'labo-prob', 'Calculadoras']]],
-  arm: ['Armado', 'El examen práctico: conexiones y armado en las máquinas, con instrumentos y cables numerados.', [['prc', 'labo-arm', 'Armar y medir'], ['con', 'labo-conex', 'Tablero'], ['nor', 'labo-norma', 'Circuitos'], ['dib', 'labo-dib', 'Dibujar'], ['lpr', 'labo-armq', 'Preguntas']]]
+  arm: ['Armado', 'El examen práctico: conexiones y armado en las máquinas, con instrumentos y cables numerados.', [['rep', 'labo-arm', 'Repaso 4 máquinas'], ['prc', 'labo-prac', 'Armar y medir'], ['con', 'labo-conex', 'Tablero'], ['nor', 'labo-norma', 'Circuitos'], ['dib', 'labo-dib', 'Dibujar'], ['lpr', 'labo-armq', 'Preguntas']]]
 };
-const LAB_SEC_OF = { lt: 'teo', pla: 'teo', oral: 'teo', lc: 'pra', pro: 'pra', prc: 'arm', con: 'arm', nor: 'arm', dib: 'arm', lpr: 'arm' };
+const LAB_SEC_OF = { lt: 'teo', pla: 'teo', oral: 'teo', lc: 'pra', pro: 'pra', rep: 'arm', prc: 'arm', con: 'arm', nor: 'arm', dib: 'arm', lpr: 'arm' };
 function labHead(cur) {
   const dp = labDays(LAB_DATES.parcial), df = labDays(LAB_DATES.final), cd = n => n > 1 ? 'en ' + n + ' días' : n === 1 ? 'mañana' : n === 0 ? 'hoy' : 'ya pasó';
   if (typeof APPK !== 'undefined' && APPK === 'lab') {
@@ -7382,11 +7383,14 @@ function vLaboTeo() {
 /* ---------- simulador solo de laboratorio: Exámenes · Teoría · Práctica · Armado ---------- */
 function vLabExams() {
   const P = labParts(), part = (to, n, t, d, L) => '<a class="todo" href="#' + to + '" style="text-decoration:none;color:inherit"><span class="ck" aria-hidden="true" style="color:var(--acc);border-color:var(--acc)">' + n + '</span><span><b>' + t + '</b><span>' + d + ' · dominadas ' + P.domOf(L) + ' de ' + L.length + '</span></span><span class="go" style="flex:none;white-space:nowrap">Abrir →</span></a>';
-  return labHead('') + labSecIntro(true) +
+  return labHead('') +
+    '<section class="card stack pr-hero"><div class="eyebrow">Para el final del lunes 14 de diciembre</div><h2>La hoja del 23.11 y el repaso de las 4 máquinas</h2><p class="small" style="margin:0">El 2.º parcial teórico del 23.11 (principio del generador de CC, los cuatro circuitos con el alternador en Δ y su carga de 300 W, las partes con sus bornes IEC y las ecuaciones) suele repetirse en el final «con algo más». Está resuelto pregunta por pregunta, y el <b>repaso de las 4 máquinas</b> junta todo lo de cada una con su conexión del práctico.</p>' +
+    '<div class="row"><a class="btn pri" href="#labo-arm">Repaso de las 4 máquinas</a><button class="btn" data-act="exam-start" data-id="lp2311">Rendir la hoja del 23.11</button><button class="btn" data-act="exam-start" data-id="lsf">Simulacro del final</button></div></section>' +
+    labSecIntro(true) +
     '<section class="stack"><div class="sec-h"><h2>Las tres partes</h2><span class="small muted">' + (LUI.lr === 'all' ? 'todo el laboratorio' : '2.º parcial de lab') + '</span></div><div class="today">' +
     part('labo-teo', '1', 'Teoría', P.LT.length + ' preguntas de conceptos, placas y bornes, oral y previos', P.LT) +
     part('labo-pra', '2', 'Práctica', P.LC.length + ' problemas de cálculo y sus calculadoras paso a paso', P.LC) +
-    part('labo-arm', '3', 'Armado', 'Armar y medir en 5 minutos, tablero, circuitos según norma y ' + P.LPr.length + ' preguntas', P.LPr) +
+    part('labo-arm', '3', 'Armado', 'Repaso de las 4 máquinas, armar y medir en 5 minutos, tablero, circuitos según norma y ' + P.LPr.length + ' preguntas', P.LPr) +
     '</div></section>' + labSecSheets() + labSecCalif();
 }
 function vLabTeoria() { const P = labParts(); return labHead('lt') + labSegLR() + labSecT(P, true); }
@@ -9611,6 +9615,620 @@ const PRAC = (() => {
 })();
 function vLaboPrac() { return PRAC.view(); }
 
+/* ---- repaso.js ---- */
+/* ============================================================
+   REPASO FINAL DE LABORATORIO · LAS 4 MÁQUINAS VERDES
+   El estudiante armó su «REPASO FINAL» del generador CC shunt (definición,
+   clasificación, circuito del libro, tabla de bornes 1-2 / 12-9 / 3-4,
+   ecuaciones 3.2-3.4, características con su circuito y el ejercicio 3.8).
+   Aquí está lo mismo para las cuatro máquinas del examen práctico:
+   motor de rotor bobinado → generador CC shunt → motor CC shunt → alternador.
+   Fuentes: libro del Ing. Fuentes (cap. III a VII y prácticas 1 a 8), guía
+   L.MEC 314 (prácticas 7 a 10), guía ELT-254 (generador y motor shunt con
+   interpolos), NTC 1545 (IEC 60034-8) y la hoja «Conexión máquinas verdes».
+   También: la hoja del 2.º parcial teórico del 23.11.2026, que se repite en el final.
+   ============================================================ */
+
+/* ---------- curvas y circuitos nuevos ---------- */
+/* generador CC: vacío (subida y bajada) y con carga, con el triángulo característico ABC */
+FIG.rpVacioGen = () => {
+  const X = i => 46 + 300 * i, Y = u => 206 - 160 * u;
+  const up = i => 0.04 + Math.tanh(1.7 * i), dn = i => up(i) + 0.05 * (1 - i / 1.1), ld = i => up(i - 0.14) - 0.12;
+  let s = G.axes(46, 206, 404, 18, 'I_{exc}', 'U_b', { ys: 210 });
+  s += G.pl(G.pts(dn, 0, 1.1, 80, X, Y), { c: 'acc', w: 1.3, dash: '6 4' });
+  s += G.pl(G.pts(up, 0, 1.1, 80, X, Y), { c: 'acc', w: 2.6 });
+  s += G.pl(G.pts(ld, 0.22, 1.1, 80, X, Y), { c: 'b', w: 2.4 });
+  const a = 0.6, b = 0.74, ua = up(a);
+  s += G.line(X(a), Y(ua), X(b), Y(ua), 'ink', 1.2, '4 3') + G.line(X(b), Y(ua), X(b), Y(ua - 0.12), 'ink', 1.2, '4 3');
+  s += G.dot(X(a), Y(ua), 3, 'acc') + G.dot(X(b), Y(ua), 3, 'ink') + G.dot(X(b), Y(ua - 0.12), 3, 'b');
+  s += G.text(X(a) - 8, Y(ua) - 9, 'A', { size: 12, b: true }) + G.text(X(b) + 8, Y(ua) - 8, 'B', { size: 12, b: true }) + G.text(X(b) + 8, Y(ua - 0.12) + 9, 'C', { size: 12, b: true });
+  s += G.text(X(b) + 18, Y(ua - 0.06) + 2, 'BC = I_a·R_a', { a: 'start', size: 10.5 }) + G.text((X(a) + X(b)) / 2, Y(ua) + 12, 'AB', { size: 10, c: 'ink2' });
+  s += G.text(X(1.06), Y(up(1.06)) - 12, 'saturación', { size: 10.5, c: 'ink2' }) + G.text(120, 100, 'zona recta', { a: 'end', size: 10.5, c: 'ink2' });
+  s += G.dot(46, Y(0.04), 3, 'acc') + G.text(50, 224, 'U_r: tensión remanente (con I_{exc} = 0)', { a: 'start', size: 10.5, c: 'ink2' });
+  s += G.line(236, 150, 260, 150, 'acc', 2.6) + G.text(266, 150, 'vacío (I = 0, n = cte)', { a: 'start', size: 11 });
+  s += G.line(236, 168, 260, 168, 'acc', 1.3, '6 4') + G.text(266, 168, 'bajada (histéresis)', { a: 'start', size: 11 });
+  s += G.line(236, 186, 260, 186, 'b', 2.4) + G.text(266, 186, 'con carga (I = cte, n = cte)', { a: 'start', size: 11 });
+  return SV(430, 236, s, { cap: 'Generador de CC: la característica de vacío sube desde la tensión remanente U_r, es recta y se dobla en el codo de saturación; la bajada queda arriba por la histéresis. Con carga la curva baja: AB es la reacción de inducido y BC la caída I_a·R_a (triángulo característico, figs. 3.7 y 3.8 del libro).' });
+};
+/* generador CC: característica externa, excitación independiente frente a derivación */
+FIG.rpExtGen = () => {
+  const X = i => 46 + 74 * i, Y = u => 206 - 160 * u, E = x => 0.04 + 1.1 * Math.tanh(2 * x), Ra = 0.08, pts = [];
+  let top = [0, 0];
+  for (let k = 0; k <= 80; k++) { const u = 1.02 * (1 - k / 80), i = Math.max(0, (E(u) - u * (1 + Ra)) / Ra); pts.push(fx(X(i)) + ',' + fx(Y(u))); if (i > top[0]) top = [i, u]; }
+  let s = G.axes(46, 206, 404, 18, 'I', 'U', { ys: 210 });
+  s += G.line(X(1), 206, X(1), 36, 'ink2', 1, '3 3') + G.text(X(1), 218, 'I_n', { size: 11, c: 'ink2' });
+  s += G.pl(G.pts(i => 1.02 - 0.05 * i - 0.012 * i * i, 0, 2.2, 40, X, Y), { c: 'acc', w: 2.4 });
+  s += G.pl(pts.join(' '), { c: 'b', w: 2.4 });
+  s += G.dot(X(top[0]), Y(top[1]), 3, 'b') + G.text(X(top[0]) + 6, Y(top[1]) - 10, 'punto crítico', { a: 'start', size: 10.5, c: 'b' });
+  s += G.dot(X(0.5), Y(0), 3, 'b') + G.text(150, 224, 'I_{cc} pequeña: solo la del remanente', { a: 'start', size: 10.5, c: 'ink2' });
+  s += G.line(230, 26, 254, 26, 'acc', 2.4) + G.text(260, 26, 'excitación independiente', { a: 'start', size: 11 });
+  s += G.line(230, 44, 254, 44, 'b', 2.4) + G.text(260, 44, 'derivación (shunt)', { a: 'start', size: 11 });
+  return SV(470, 234, s, { cap: 'Característica externa U = f(I) con R_exc = cte y n = cte: en el shunt la tensión cae más que con excitación independiente, porque al bajar U también baja I_exc; pasado el punto crítico la corriente vuelve atrás y en cortocircuito solo queda la del remanente (libro 3.7.4; guía ELT-254, cap. 6).' });
+};
+/* generador CC: característica de regulación */
+FIG.rpRegGen = () => {
+  const X = i => 46 + 270 * i, Y = v => 200 - 150 * v, asc = i => 0.46 + 0.3 * i + 0.12 * i * i;
+  let s = G.axes(46, 200, 404, 18, 'I', 'I_{exc}', { ys: 204 });
+  s += G.pl(G.pts(i => asc(i) + 0.06, 0, 1.2, 40, X, Y), { c: 'acc', w: 1.6 });
+  s += G.pl(G.pts(asc, 0, 1.2, 40, X, Y), { c: 'acc', w: 1.6 });
+  s += G.pl(G.pts(i => asc(i) + 0.03, 0, 1.2, 40, X, Y), { c: 'b', w: 2.4, dash: '6 4' });
+  s += G.text(X(1.2) + 4, Y(asc(1.2) + 0.06), 'bajada', { a: 'start', size: 10.5 }) + G.text(X(1.2) + 4, Y(asc(1.2)) + 4, 'subida', { a: 'start', size: 10.5 });
+  s += G.text(X(0.6), Y(asc(0.6)) + 24, 'práctica (media)', { size: 11, c: 'b' });
+  s += G.text(60, 28, 'I_{exc} = f(I) con U_b = cte, n = cte', { a: 'start', size: 11 });
+  return SV(430, 222, s, { cap: 'Característica de regulación: al aumentar la carga hay que subir la corriente de excitación para mantener la tensión en bornes; la curva punteada es la práctica, media de la subida y la bajada (libro, fig. 3.9).' });
+};
+/* motor CC shunt: velocidad, par y rendimiento en función de la corriente del inducido */
+FIG.rpMotCC = () => {
+  const X = i => 46 + 280 * i, Y = v => 206 - 160 * v;
+  const n = i => 1 - 0.07 * i, T = i => 0.9 * i, eta = i => 0.9 * i / (i + 0.1 + 0.18 * i * i);
+  let s = G.axes(46, 206, 404, 18, 'I_a', 'n, T, η', { ys: 210 });
+  s += G.line(X(1), 206, X(1), 30, 'ink2', 1, '3 3') + G.text(X(1), 218, 'I_n', { size: 11, c: 'ink2' });
+  s += G.pl(G.pts(n, 0, 1.25, 30, X, Y), { c: 'acc', w: 2.6 }) + G.text(X(0.22), Y(n(0.22)) - 11, 'n = f(I_a): casi constante', { a: 'start', size: 11, c: 'acc' });
+  s += G.pl(G.pts(T, 0, 1.2, 10, X, Y), { c: 'b', w: 2.4 }) + G.text(X(0.62) + 8, Y(T(0.62)) + 8, 'T = k·Φ·I_a (recta)', { a: 'start', size: 11, c: 'b' });
+  s += G.pl(G.pts(eta, 0.03, 1.25, 50, X, Y), { c: 'c', w: 2, dash: '6 4' }) + G.text(X(0.32), Y(eta(0.32)) - 10, 'η', { size: 12, c: 'c', b: true });
+  return SV(430, 228, s, { cap: 'Motor shunt con U = cte e I_exc = cte: la velocidad casi no cae con la carga, n = (U − R_a·I_a)/(k·Φ); el par crece en línea recta con la corriente, T = k·Φ·I_a; el rendimiento tiene su máximo cerca de la carga nominal (libro 4.6; guía ELT-254, cap. 8).' });
+};
+/* motor CC shunt: regulación de velocidad por el campo */
+FIG.rpVelCampo = () => {
+  const X = i => 46 + 300 * i, Y = v => 196 - 120 * v;
+  let s = G.axes(46, 196, 404, 18, 'I_{exc}', 'n', { ys: 200 });
+  s += G.pl(G.pts(i => 0.6 / i, 0.46, 1.1, 40, X, Y), { c: 'acc', w: 2.6 });
+  s += G.text(X(0.46) + 10, 30, 'I_{exc} → 0: el motor se embala', { a: 'start', size: 11, c: 'bad' });
+  s += G.text(150, 160, 'n = (U − R_a·I_a)/(k·Φ)', { a: 'start', size: 11 });
+  s += G.text(150, 178, 'más R_c ⇒ menos Φ ⇒ más n', { a: 'start', size: 11 });
+  return SV(430, 214, s, { cap: 'Regulación de velocidad por el campo (U = cte, sin carga): al subir el reóstato de campo R_c baja I_exc, baja el flujo y el motor acelera. Por eso el campo nunca se abre en marcha (libro 4.2, relación 4.14).' });
+};
+/* motor de rotor bobinado: par–velocidad con distintas resistencias en el rotor */
+FIG.rpMotCA = () => {
+  const X = n => 50 + 320 * n, Y = t => 214 - 130 * t;
+  let s = G.axes(50, 214, 404, 18, 'n', 'T', { ys: 218 });
+  [[0.354, 'c', 1.8], [0.18, 'b', 2], [0.05, 'acc', 2.6]].forEach(([R, c, w]) => { s += G.pl(G.pts(n => Mind(1 - n, R), 0, 1, 120, X, Y), { c: c, w: w }); s += G.dot(X(0), Y(Mind(1, R)), 3, c); });
+  s += G.line(X(0), Y(1.239), X(0.86), Y(1.239), 'ink2', 1, '3 3') + G.text(X(0.67), Y(1.239) - 11, 'T_{máx} (igual para todas)', { size: 10.5, c: 'ink2' });
+  s += G.line(X(0), Y(0.5), X(1), Y(0.5), 'ink2', 1.2, '6 4') + G.text(X(1) + 4, Y(0.5), 'T_{carga}', { a: 'start', size: 10.5, c: 'ink2' });
+  s += G.dot(X(0.972), Y(0.5), 3.4, 'ink') + G.text(X(0.972) + 8, Y(0.5) + 15, 'P (s ≈ 3 %)', { a: 'start', size: 10.5 });
+  s += G.text(50, 228, 's = 1 (arranque)', { a: 'start', size: 10.5, c: 'ink2' }) + G.text(X(1), 228, 'n_s (s = 0)', { size: 10.5, c: 'ink2' });
+  s += G.line(120, 172, 144, 172, 'acc', 2.6) + G.text(150, 172, 'rotor en corto', { a: 'start', size: 11 });
+  s += G.line(120, 188, 144, 188, 'b', 2) + G.text(150, 188, 'con resistencia R′_{ad}', { a: 'start', size: 11 });
+  s += G.line(120, 204, 144, 204, 'c', 1.8) + G.text(150, 204, 'R′_{ad} mayor: T_{arr} = T_{máx}', { a: 'start', size: 11 });
+  return SV(450, 240, s, { cap: 'Par–velocidad del motor de rotor bobinado: con más resistencia en el rotor (reóstato R′_ad) el par máximo no cambia pero se corre hacia el arranque: sube el par de arranque y baja la corriente. Con el rotor en corto trabaja con deslizamiento pequeño (P), cerca de n_s (libro 7.4, fig. 7.10).' });
+};
+/* alternador: característica externa con carga R, L y C */
+FIG.rpExtAlt = () => {
+  const X = i => 46 + 270 * i, Y = u => 206 - 140 * u;
+  let s = G.axes(46, 206, 404, 18, 'I', 'U', { ys: 210 });
+  s += G.line(X(1), 206, X(1), 24, 'ink2', 1, '3 3') + G.text(X(1), 218, 'I_n', { size: 11, c: 'ink2' });
+  s += G.pl(G.pts(i => 1 + 0.2 * i + 0.02 * i * i, 0, 1.25, 30, X, Y), { c: 'c', w: 2.2 }) + G.text(X(1.25) + 4, Y(1.281), 'C (cos φ cap.)', { a: 'start', size: 10.5, c: 'c' });
+  s += G.pl(G.pts(i => 1 - 0.08 * i - 0.07 * i * i, 0, 1.25, 30, X, Y), { c: 'acc', w: 2.6 }) + G.text(X(1.25) + 4, Y(0.791), 'R (cos φ = 1)', { a: 'start', size: 10.5, c: 'acc' });
+  s += G.pl(G.pts(i => 1 - 0.36 * i - 0.04 * i * i, 0, 1.25, 30, X, Y), { c: 'b', w: 2.2 }) + G.text(X(1.25) + 4, Y(0.488), 'L (cos φ ind.)', { a: 'start', size: 10.5, c: 'b' });
+  s += G.dot(X(0), Y(1), 3, 'ink') + G.text(X(0) + 8, Y(1) + 12, 'E_0', { a: 'start', size: 11 });
+  s += G.text(60, 30, 'U = f(I) con I_{exc} = cte, n = n_s', { a: 'start', size: 11 });
+  return SV(470, 228, s, { cap: 'Característica externa del alternador: con carga resistiva la tensión baja poco, con inductiva baja mucho (la reacción de armadura desmagnetiza) y con capacitiva sube (magnetiza). La tensión nominal se recupera regulando la excitación (libro 6.5, fig. 6.11; práctica 7).' });
+};
+/* alternador en triángulo con una carga en estrella de 300 W (2.º parcial 23.11.2026) */
+FIG.rpAltCarga = () => {
+  let s = '';
+  const T = [110, 52], BL = [40, 182], BR = [180, 182];
+  s += G.coil(T[0], T[1], BL[0], BL[1], 'a', 1.8, 5) + G.coil(BL[0], BL[1], BR[0], BR[1], 'b', 1.8, 5) + G.coil(BR[0], BR[1], T[0], T[1], 'c', 1.8, 5);
+  s += G.text(52, 108, 'U1–U2', { a: 'end', size: 10.5, c: 'a' }) + G.text(166, 108, 'W1–W2', { a: 'start', size: 10.5, c: 'c' }) + G.text(110, 198, 'V1–V2', { size: 10.5, c: 'b' });
+  s += G.text(110, 140, 'G.S. 3∼', { size: 12, b: true }) + G.text(110, 216, 'Δ: U_L = U_f = 220 V', { size: 11 });
+  s += G.line(110, 52, 110, 30, 'L1', 2.2) + G.line(110, 30, 237, 30, 'L1', 2.2) + meter(250, 30, 'A') + G.line(263, 30, 600, 30, 'L1', 2.2);
+  s += G.line(180, 182, 520, 182, 'L3', 2.2) + G.line(40, 182, 40, 232, 'L2', 2.2) + G.line(40, 232, 440, 232, 'L2', 2.2);
+  [T, BL, BR].forEach(p => { s += G.dot(p[0], p[1], 3.2); });
+  s += G.text(250, 12, 'A2 · I_L', { size: 11 }) + G.text(126, 22, 'L1', { size: 11, b: true }) + G.text(196, 172, 'L3', { size: 11, b: true }) + G.text(28, 214, 'L2', { a: 'end', size: 11, b: true });
+  s += G.line(330, 30, 330, 93) + meter(330, 106, 'V') + G.line(330, 119, 330, 182) + G.dot(330, 30, 3) + G.dot(330, 182, 3) + G.text(346, 106, 'V2 · U_L', { a: 'start', size: 11 });
+  [[440, 232, 'L2'], [520, 182, 'L3'], [600, 30, 'L1']].forEach(([x, y]) => { s += G.line(x, y, x, 254) + G.lamp(x, 266, 12, 0.35) + G.line(x, 278, x, 300) + G.dot(x, 300, 3) + G.text(x + 16, 266, '100 W', { a: 'start', size: 10.5 }); });
+  s += G.line(440, 300, 600, 300, 'Nc', 2) + G.text(520, 316, 'N: punto estrella de la carga', { size: 10.5, c: 'ink2' });
+  s += G.text(40, 262, 'I_L = P/(√3·U_L·cos φ) = 300/(√3·220·1) = 0,787 A', { a: 'start', size: 11.5, b: true });
+  s += G.text(40, 282, 'en cada lámpara: U = 220/√3 = 127 V; R = 127²/100 = 161,3 Ω', { a: 'start', size: 11 });
+  s += G.text(40, 302, 'dentro del triángulo: I_f = I_L/√3 = 0,455 A', { a: 'start', size: 11 });
+  return SV(680, 326, s, { cap: 'Alternador trifásico en triángulo (220 V entre líneas) con una carga en estrella de 300 W (3 lámparas de 100 W, cos φ = 1): A2 mide la corriente de línea y V2 la tensión de línea. El rotor F1–F2 lo excita la dínamo del mismo eje (excitación propia, fig. 5.8 del libro).' });
+};
+
+/* ---------- la hoja del 2.º parcial teórico del 23.11.2026 y su respuesta ---------- */
+(() => {
+  const S23 = '2.º parcial de lab 23.11.2026';
+  const T1 = 'Explicar el principio de la generación de energía eléctrica de un generador de corriente continua, justificando y sustentando.';
+  const T2 = 'Graficar los circuitos eléctricos de las siguientes máquinas: motor trifásico de rotor bobinado en estrella, generador en derivación de corriente continua, motor shunt de corriente continua y alternador trifásico en delta con excitación propia, con una carga en estrella de 300 W, y calcular su corriente de carga.';
+  const T3 = 'Indicar todas las partes constructivas de las máquinas graficadas en la pregunta 2, con la función que cumplen y la designación de bornes según la norma IEC.';
+  const T4 = 'Escriba en el mismo orden las ecuaciones de funcionamiento de las máquinas enunciadas en la pregunta 3.';
+  const before = (h, x) => { const k = h.lastIndexOf('<p class="concl">'); return k < 0 ? h + x : h.slice(0, k) + x + h.slice(k); };
+
+  /* 1) principio de generación: la parte del generador de CC */
+  const qg = QBY.lgen;
+  qg.asked.push({ src: S23, text: T1 });
+  qg.rubric = [['Inducción electromagnética (Faraday): e = −N dΦ/dt, o e = B l v en un conductor', 5], ['Regla de la mano derecha y ley de Lenz', 2], ['Tres elementos: campo magnético B, conductores l y movimiento relativo v', 4], ['Conversión: energía mecánica + campo → generador → energía eléctrica (la turbina o el motor fija n)', 3], ['Generador de CC: el colector y las escobillas rectifican la f.e.m. alterna de cada bobina; E = k·n·Φ', 4], ['Autoexcitación por el flujo remanente y E = U + (R_i + R_c)·I_i, I_i = I_d + I', 2]];
+  qg.errors.push('Si piden el generador de CC no basta la f.e.m. de una espira: explica el colector y las escobillas, que la rectifican, y la autoexcitación por el remanente.');
+  const g0 = qg.answer;
+  qg.answer = () => before(g0(), subTxt(`
+    <h4>En un generador de corriente continua (como lo pidió el 2.º parcial del 23.11.2026)</h4>
+    <p>Un generador de CC (dínamo) convierte la energía mecánica de su eje en energía eléctrica continua. Funciona así:</p>
+    <ol>
+      <li><b>Campo:</b> los polos principales, excitados con corriente continua por el devanado de campo (E1–E2), crean el flujo Φ que va de N a S por el entrehierro y el inducido.</li>
+      <li><b>Movimiento:</b> la máquina motriz (en el laboratorio, el motor de rotor bobinado del G-4) hace girar el inducido a n rpm.</li>
+      <li><b>Inducción:</b> cada conductor del inducido corta las líneas de campo y en él se induce ${M('e = B l v')} (Faraday; sentido por la mano derecha). En una espira la f.e.m. es <b>alterna</b>: cambia de signo al pasar de un polo N a uno S.</li>
+      <li><b>Rectificación:</b> el <b>colector</b> (delgas aisladas) gira con la espira y las <b>escobillas</b>, fijas en la línea neutra, cambian la conexión de cada bobina justo cuando su f.e.m. cambia de signo: en los bornes la tensión tiene siempre el mismo sentido. Con muchas bobinas repartidas la ondulación casi desaparece: corriente continua «libre de rizos».</li>
+      <li><b>Valor de la f.e.m.:</b> sumando los Z conductores en serie, ${M('E = (p Z/60 a)·n Φ = k n Φ')} (libro, ${M('E_m = k n Φ')}): depende de la velocidad y del flujo; por eso se regula con el reóstato de campo.</li>
+      <li><b>Autoexcitación (shunt):</b> al girar, el flujo remanente de los polos (2 a 4 % del nominal) induce una tensión E_0; esa tensión hace circular una corriente por el campo, que refuerza el flujo si el campo está bien conectado; sube la tensión, sube la corriente… hasta que la saturación lo limita (libro 3.1).</li>
+      <li><b>Con carga:</b> parte de E se pierde en el inducido y en los polos auxiliares: ${M('E = U + (R_i + R_c) I_i')}, con ${M('I_i = I_d + I')} y ${M('U = (R_d + R_r) I_d')} (libro, 3.2 a 3.4).</li>
+    </ol>
+    ${FIG.ccEspira(false)}${FIG.ccOnda()}
+    <p><b>Sustento:</b> por conservación de la energía, la potencia mecánica que entra por el eje, ${M('P_{mec} = T ω')}, sale como potencia eléctrica ${M('P = U I')} más las pérdidas (Joule en el inducido y en el campo, hierro y rozamiento). Por la ley de Lenz la corriente del inducido crea un par que se opone al giro: cuanto más se carga el generador, más par pide a la máquina motriz.</p>
+    ${FIG.lxGenShuntLab()}`));
+
+  /* 2) circuitos: el alternador en Δ con la carga en estrella de 300 W */
+  const qc = QBY.lcirc;
+  qc.asked.push({ src: S23, text: T2 });
+  qc.rubric[3] = ['Alternador: excitatriz en el mismo eje, rotor F₁–F₂, estator en la conexión pedida (Y o Δ); con carga, I_L = P/(√3·U_L·cos φ)', 4];
+  qc.errors.push('Corriente de carga: I_L = P/(√3·U_L·cos φ) con la tensión de línea del alternador (220 V en Δ); en la carga en estrella cada lámpara queda a U_L/√3 = 127 V.');
+  const c0 = qc.answer;
+  qc.answer = () => before(c0(), subTxt(`
+    <h4>e) El alternador en Δ con una carga en estrella de 300 W (2.º parcial 23.11.2026)</h4>
+    ${FIG.rpAltCarga()}
+    <ol>
+      <li>Datos: alternador del G-3 en triángulo, ${M('U_L = U_f = 220 [[V]]')}, 50 Hz; carga resistiva en estrella (lámparas) de ${M('P = 300 [[W]]')}, ${M('cos φ = 1')}.</li>
+      <li>Potencia trifásica: ${M('P = √3 U_L I_L cos φ')} ⇒ ${bx(M('I_L = P/(√3 U_L cos φ) = 300/(√3·220·1) = 0.787 [[A]]'))}</li>
+      <li>En la carga (estrella): ${M('U_f = U_L/√3 = 127 [[V]]')}, ${M('I_f = I_L = 0.787 [[A]]')}, ${M('P_f = 100 [[W]]')} ⇒ ${M('R = U_f^2/P_f = 161.3 Ω')} por fase.</li>
+      <li>Dentro del alternador (triángulo): ${M('I_{fase} = I_L/√3 = 0.455 [[A]]')}; es el 15 % de su corriente nominal (5.3 A).</li>
+    </ol>
+    <p class="small muted">Si la hoja diera 300 W <b>por fase</b> (900 W en total): ${M('I_L = 900/(√3·220) = 2.36 [[A]]')}. Con el alternador en estrella (380 V) y 300 W: ${M('I_L = 300/(√3·380) = 0.456 [[A]]')}.</p>`));
+
+  /* 3) partes constructivas de las cuatro máquinas, con su función y sus bornes IEC */
+  const P4 = {
+    id: 'lpartes4', block: 'lab', freq: 0, ex: ['lab'], fq: { lab: 0 },
+    title: 'Partes constructivas de las cuatro máquinas: función y designación de bornes IEC', short: 'Partes y bornes de las 4 máquinas',
+    asked: [{ src: S23, text: T3 }],
+    rubric: [['Motor de rotor bobinado: estator, rotor bobinado, anillos y escobillas, reóstato de arranque, entrehierro, eje y cojinetes, ventilador, caja de bornes; U₁–U₂, V₁–V₂, W₁–W₂ y K, L, M', 5], ['Generador CC en derivación: culata, polos principales con el campo shunt, polos auxiliares, inducido, colector y escobillas; A₁–A₂, B₁–B₂, E₁–E₂', 5], ['Motor CC shunt: las mismas partes más el arrancador de 3 bornes L, A, F; A₁ al + de la fuente', 5], ['Alternador: estator (inducido) U₁…W₂, rotor (inductor) F₁–F₂ con anillos, excitatriz A₁–A₂ / E₁–E₂ y su reóstato', 5]],
+    errors: ['Inducido es donde se induce la f.e.m. (en la máquina de CC es el rotor; en el alternador es el estator); inductor es el que crea el campo.', 'Los polos auxiliares (B₁–B₂) van en serie con el inducido; el campo shunt (E₁–E₂) en paralelo.', 'K, L, M son los bornes del rotor del motor de anillos; F₁–F₂ es la excitación separada (el rotor del alternador).'],
+    answer: () => {
+      const th = ['Parte', 'Función', 'Bornes IEC', 'Máquina verde'];
+      return '<p class="lead">En toda máquina se distinguen el <b>inductor</b> (crea el campo) y el <b>inducido</b> (donde se induce la f.e.m.); la norma IEC 60034-8 (NTC 1545) fija la letra de cada devanado: el número 1 es el principio y el 2 el final.</p>' +
+        '<h4>a) Motor trifásico de rotor bobinado (en estrella)</h4>' + tbl(th, PARTS4.mca) +
+        '<h4>b) Generador de CC en derivación</h4>' + tbl(th, PARTS4.gcc) + FIG.ccPartes() +
+        '<h4>c) Motor de CC shunt</h4>' + tbl(th, PARTS4.mcc) +
+        '<h4>d) Alternador trifásico con excitación propia</h4>' + tbl(th, PARTS4.alt) +
+        '<p class="concl"><b>Conclusión:</b> las máquinas de CC son reversibles (el generador y el motor tienen las mismas partes; el motor agrega el arrancador). En las máquinas de CA el estator lleva el devanado trifásico U, V, W y el rotor es bobinado (K, L, M) en el motor de anillos o es el inductor F1–F2 en el alternador.</p>';
+    }
+  };
+  P4.max = 20; const p0 = P4.answer; P4.answer = () => subTxt(p0());
+  Q.push(P4); QBY[P4.id] = P4;
+  if (LAB_ROT.indexOf(P4.id) < 0) LAB_ROT.push(P4.id);
+
+  /* 4) ecuaciones: la misma pregunta de siempre, en el mismo orden */
+  QBY.lecu.asked.push({ src: S23, text: T4 });
+
+  /* la hoja real (va primera, con el práctico del mismo día) y el simulacro del final */
+  const H = { id: 'lp2311', kind: 'lab', name: '2.º parcial teórico de lab · 23.11.2026', items: [{ q: 'lgen', text: T1 }, { q: 'lcirc', text: T2 }, { q: 'lpartes4', text: T3 }, { q: 'lecu', text: T4 }] };
+  EXAMS.splice(Math.max(0, EXAMS.indexOf(EXBY.lpr23)), 0, H); EXBY.lp2311 = H; LAB_REAL.push('lp2311');
+  const F = { id: 'lsf', kind: 'lab', name: 'Simulacro del final de lab 14.12 (la hoja del 23.11 con lo que suele aumentar)', items: [{ q: 'lgen', text: T1 }, { q: 'lcirc', text: T2 }, { q: 'lpartes4', text: T3 }, { q: 'lecu', text: T4 }, { q: 'lcuadro' }, { q: 'lmotor' }] };
+  F.items.forEach(it => { if (!it.text) it.text = QBY[it.q].asked[0].text; });
+  EXAMS.push(F); EXBY.lsf = F;
+  LABQ().forEach(q => {
+    q.src = LAB_REAL.filter(id => EXBY[id].items.some(it => it.q === q.id)).map(id => ['lab', EXBY[id].name])
+      .concat(q.asked.filter(a => /^(Examen previo|Previos pasados|Examen parcial práctico)/.test(a.src)).map(a => ['lab', a.src]));
+    q.fq.lab = q.src.length;
+  });
+  /* las conexiones del práctico que pidió dibujar esa hoja */
+  PRAC.SHORT.lp2311 = '2P teórico 23.11.2026';
+  ['cadena', 'mca', 'gcc', 'mcc', 'alt'].forEach(id => { const c = PRAC.BY[id]; if (c && c.src.indexOf('lp2311') < 0) { c.src.unshift('lp2311'); c.n = c.src.length; } });
+  PRAC.LIST.sort((a, b) => (a.prop ? 1 : 0) - (b.prop ? 1 : 0) || b.n - a.n || a.prio - b.prio);
+})();
+
+/* partes, función y bornes de las cuatro máquinas (respuesta de la pregunta 3 del 23.11) */
+const PARTS4 = {
+  mca: [
+    ['Estator: carcasa, núcleo de chapas magnéticas y devanado trifásico', 'Recibe la energía de la red y crea el campo magnético giratorio', 'U1–U2, V1–V2, W1–W2', 'U–X, V–Y, W–Z (arriba W V U, al medio Y X Z; letras escritas al revés)'],
+    ['Rotor bobinado: núcleo de chapas con devanado trifásico en estrella', 'En él se inducen las f.e.m. y las corrientes que producen el par', 'K, L, M', 'fila de abajo: tres cables (blanco, azul y negro)'],
+    ['Anillos rozantes y escobillas', 'Sacan el devanado del rotor afuera para conectarle el reóstato', 'K, L, M', '—'],
+    ['Reóstato de arranque (trifásico, en estrella)', 'Pone resistencia en el rotor: baja la corriente y sube el par de arranque; se saca hasta dejar el rotor en corto', '—', 'tambor con volante del tablero (3 bornes abajo; MAX/MIN)'],
+    ['Entrehierro', 'Separa el estator del rotor; por él pasa el flujo', '—', '—'],
+    ['Eje, rodamientos y tapas', 'Sostienen el rotor y entregan el par a la carga', '—', 'acoplado a la dínamo del G-4'],
+    ['Ventilador, caperuza y carcasa con aletas', 'Refrigeración y protección mecánica', '—', '—'],
+    ['Caja y placa de bornes; placa característica', 'Conexión en Y o Δ; datos nominales (NTC 2805, IEC 60034-1)', '—', 'Leroy: 7 CV, 1435 rpm, Δ 220 V 18,8 A / Y 380 V 10,8 A']],
+  gcc: [
+    ['Culata o yugo (carcasa)', 'Cierra el circuito magnético y sostiene los polos', '—', '—'],
+    ['Polos principales con el devanado de campo (shunt)', 'Crean el flujo inductor; muchas espiras de alambre fino, en paralelo con el inducido', 'E1–E2', '9–12'],
+    ['Polos auxiliares o de conmutación (interpolos)', 'Compensan la reacción de inducido en la zona neutra y evitan chispas; van en serie con el inducido', 'B1–B2', '3–4'],
+    ['Inducido o armadura: núcleo de chapas con su devanado en ranuras', 'En él se induce la f.e.m.', 'A1–A2', '1–2'],
+    ['Colector (delgas de cobre aisladas)', 'Rectifica: convierte la f.e.m. alterna de cada bobina en tensión continua', 'A1–A2', '—'],
+    ['Escobillas de carbón y portaescobillas', 'Toman la corriente del colector, en la línea neutra', 'A1–A2', '—'],
+    ['Entrehierro, eje, cojinetes y ventilador', 'Paso del flujo; soporte, giro y refrigeración', '—', 'acoplado al motor de rotor bobinado (G-4)'],
+    ['Reóstato de campo R_exc', 'Regula I_exc, el flujo y la tensión generada', '—', 'R_exc redondo del tablero'],
+    ['Placa característica', 'Datos nominales: P, U, I, I_exc, n', '—', 'G-4: 3 kW, 220 V, 13,6 A, I_exc 0,65 A, 1450 rpm']],
+  mcc: [
+    ['Inducido, colector y escobillas', 'La corriente del inducido dentro del campo produce el par; el colector conmuta la corriente de cada bobina', 'A1–A2', '1–2'],
+    ['Polos principales con el campo shunt', 'Flujo casi constante: velocidad casi constante con la carga', 'E1–E2', '9–12'],
+    ['Polos auxiliares (interpolos)', 'Mejoran la conmutación; en serie con el inducido', 'B1–B2', '3–4'],
+    ['Arrancador de 3 bornes', 'Pone la resistencia de arranque en serie con el inducido y se saca de delga en delga; su bobina de retención suelta la manivela si falta la tensión o el campo', 'L, A, F', 'SUTER-PARIS RA3 del tablero (+L, A, F; 17 Ω)'],
+    ['Reóstato de campo R_c', 'Regula la velocidad por el flujo', '—', 'opcional, entre F y el borne 9'],
+    ['Culata, eje, cojinetes, ventilador y placa', 'Igual que en el generador; la placa da P, U, I, I_exc y n', '—', 'G-3: 3,5 kW, 220 V, 15,6 A, I_exc 0,65 A, 1500 rpm']],
+  alt: [
+    ['Estator (inducido): carcasa, núcleo de chapas y devanado trifásico distribuido', 'En él se inducen las tres f.e.m. desfasadas 120°', 'U1–U2, V1–V2, W1–W2', 'U–X, V–Y, W–Z (Z X Y arriba, U V W abajo)'],
+    ['Rotor (inductor) de polos salientes con su devanado de campo', 'Alimentado con CC, crea el campo que gira con el eje', 'F1–F2', 'ROTOR F1 F2'],
+    ['Anillos rozantes y escobillas', 'Llevan la corriente continua al rotor', 'F1–F2', '—'],
+    ['Excitatriz: dínamo shunt en el mismo eje', 'Da la corriente continua del rotor (excitación propia, fig. 5.8 del libro)', 'A1–A2 (inducido), E1–E2 (inductor)', 'INDUCIDO A1 A2, INDUCTOR E1 E2'],
+    ['Reóstato de excitación R_exc', 'Regula I_exc, el flujo y la tensión del alternador', '—', 'R_exc de la mesa'],
+    ['Eje, cojinetes, ventilador y carcasa', 'Soporte, giro y refrigeración', '—', 'acoplado al motor CC (G-3)'],
+    ['Placa característica', 'S [kVA], U, I, cos φ, f, n, U_exc e I_exc (libro 6.6)', '—', 'G-3: 2 kVA, 220 V, 5,3 A, 1500 rpm, cos φ 0,8']]
+};
+
+/* «Dibujar de memoria»: el circuito nuevo del 23.11 (el progreso va por id: se puede agregar) */
+LFIG.push({ id: 'alt300', s: 'Alternador Δ + carga Y 300 W', t: 'Alternador trifásico en triángulo con excitación propia y una carga en estrella de 300 W (2.º parcial 23.11.2026)', q: 'lcirc', fig: () => FIG.lAltDelta() + FIG.rpAltCarga(),
+  chk: ['Estator en triángulo: U1–W2, V1–U2, W1–V2 (puentes U–Z, V–X, W–Y); líneas desde U, V, W.', 'Excitación propia: la dínamo del eje (A1–A2) alimenta el rotor F1–F2 con amperímetro y R_exc.', 'Carga en estrella: tres lámparas de 100 W con su punto común N; A2 en una línea y V2 entre dos líneas.', 'I_L = P/(√3·U_L·cos φ) = 300/(√3·220) = 0,787 A; en cada lámpara 127 V.'] });
+/* ---- oral.js ---- */
+/* ============================================================
+   ARMADO Y ORAL DEL LABORATORIO · LAS 4 MÁQUINAS VERDES
+   Lo que el Ing. Fuentes pregunta en el examen práctico: qué armaste,
+   qué experimentos se hacen, qué conexiones hiciste, qué valores lees,
+   cómo funciona el circuito y qué hace cada componente.
+   Fuentes: cuaderno ELT-254 (Chacón), guía ELT-254, guía L.MEC 314
+   (prácticas 7 a 10) y el libro del Ing. Fuentes (prácticas 1 a 8).
+   Un solo texto para el simulador, la calculadora (LAB) y el PDF (LaTeX):
+     {{…}}  fórmula (M() en la página, $…$ en LaTeX)
+     <b>…</b> negrita
+   ============================================================ */
+/* motor CA de rotor bobinado como se arma en el práctico: pinza vatimétrica, V de fase y tacómetro
+   (el mismo dibujo que circ-mca.tex del PDF) */
+FIG.rpMcaPinza = () => {
+  let s = '';
+  [[80, 'L1', 'U'], [120, 'L2', 'V'], [160, 'L3', 'W']].forEach(([y, l, b]) => {
+    s += IE.t(32, y, l, { a: 'end', b: true, size: 11.5 }) + G.line(40, y, 296.4, y, WIRE(l), 2.6) + IE.T(300, y) + IE.t(292, y - 12, b, { a: 'end', size: 11.5, b: true });
+  });
+  [[80, 'X', 'U–X'], [120, 'Y', 'V–Y'], [160, 'Z', 'W–Z']].forEach(([y, f, t]) => {
+    s += G.line(303.6, y, 325, y) + IE.L(325, 395, y, 4) + G.line(395, y, 416.4, y) + IE.T(420, y) + IE.t(430, y, f, { a: 'start', size: 11.5, b: true }) + IE.n(360, y - 15, t, { size: 10 });
+  });
+  s += IE.P(420, 83.6, 420, 156.4) + IE.n(464, 112, 'puente X–Y–Z', { a: 'start', c: 'acc' }) + IE.n(464, 126, '(estrella)', { a: 'start', c: 'acc' });
+  s += G.line(300, 76.4, 300, 40) + IE.MH(300, 420, 40, 'V') + G.line(420, 40, 420, 76.4) + IE.t(360, 20, 'V_F', { size: 11.5 });
+  [[222, 'K'], [254, 'L'], [286, 'M']].forEach(([y, t]) => {
+    s += IE.T(300, y) + IE.t(292, y - 11, t, { a: 'end', size: 11.5, b: true }) + G.line(303.6, y, 335, y) + IE.L(335, 395, y, 4) + G.line(395, y, 420, y);
+    s += G.line(296.4, y, 230, y) + IE.R(170, 230, y, true) + G.line(150, y, 170, y);
+  });
+  s += G.line(420, 222, 420, 286) + IE.D(420, 254) + G.line(150, 222, 150, 286) + IE.D(150, 254);
+  s += IE.box(276, 54, 178, 264) + IE.n(374, 306, 'rotor: anillos K, L, M', { size: 10 }) + IE.n(365, 332, 'motor M 3∼ (G-4)');
+  s += IE.n(188, 306, 'reóstato de arranque', { size: 10 }) + IE.n(188, 319, '(tambor del tablero)', { size: 10 });
+  s += G.rect(66, 8, 208, 24, { c: 'ink', w: 1.4, fill: 'card', rx: 4 }) + IE.t(170, 20, 'Pinza W 3φ: U_L, I_L, P, cos φ', { size: 11 });
+  s += G.circ(150, 120, 15, { c: 'bad', w: 2 }) + G.line(150, 32, 150, 105, 'bad', 1.4, '2 3');
+  s += G.line(100, 32, 100, 80, 'ink2', 1.3, '5 3') + IE.D(100, 80) + IE.n(94, 54, 'COM', { a: 'end', size: 10 });
+  s += G.line(200, 32, 200, 160, 'ink2', 1.3, '5 3') + IE.D(200, 160) + IE.n(206, 54, 'V', { a: 'start', size: 10 });
+  s += IE.shaft(454, 610, 190) + IE.tac(540, 166) + G.line(540, 177, 540, 187) + IE.n(532, 212, 'eje → generador CC') + IE.n(532, 226, '(máquina 2)');
+  return SV(630, 342, s, { cap: 'Motor de rotor bobinado en estrella, como lo armaste: la red entra por U, V y W; el puente X–Y–Z forma la estrella (U_F = U_L/√3 = 220 V); el rotor sale por los anillos K, L, M al reóstato de arranque. La pinza abraza L2 (corriente) y sus puntas toman L1 (COM) y L3 (V); el voltímetro V_F mide la tensión de fase entre U y la estrella; el tacómetro, la velocidad.' });
+};
+
+const REP = (() => {
+  const F = s => String(s).replace(/\{\{([\s\S]+?)\}\}(?!\})/g, (_, f) => M(f));
+  const H = t => '<h4>' + t + '</h4>';
+  const ul = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  const ol = a => '<ol>' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+
+  /* ---------- la cadena: cómo se unen las cuatro máquinas ---------- */
+  const CAD = {
+    intro: 'En el práctico se arma un sistema de conversión de energía: <b>red → motor CA → eje → generador CC → interruptor y arrancador → motor CC → eje → alternador → focos</b>. Es un grupo Ward–Leonard (la velocidad del motor CC se regula con la tensión del generador) con un alternador de carga.',
+    focos: ['El alternador entrega {{I_L}} y su reacción frena el eje: el motor CC necesita más par.',
+      'Como {{T = k Φ I_a}}, el motor CC toma más corriente del generador y baja un poco su velocidad, {{n = (U − R_a I_a)/(k Φ)}}: baja la frecuencia del alternador.',
+      'El generador entrega más corriente: su tensión cae (característica externa) y su eje se frena.',
+      'El motor CA toma más potencia de la red, {{P = √3 U_L I_L cos φ}}, y aumenta su deslizamiento.',
+      'Para volver a 50 Hz y 220 V: bajar el {{R_{exc}}} del generador (sube la velocidad del motor CC) y bajar el {{R_{exc}}} del alternador.'],
+    antes: ['Tambor (reóstato del rotor) al MÁXIMO.', '{{R_{exc}}} del generador y del alternador al MÁXIMO.', 'Interruptor abierto y manivela del arrancador en 0.', 'Focos apagados.', 'Multímetros en la función y la escala correctas: amperímetros en 10A–COM, voltímetros en VΩ–COM.'],
+    orden: ['Cerrar la red: arranca el motor CA; sacar la resistencia del rotor poco a poco.', 'Bajar el {{R_{exc}}} del generador hasta 220 V.', 'Cerrar el interruptor y pasar la manivela del arrancador de delga en delga.', 'Ajustar 1500 rpm con la tensión del generador.', 'Bajar el {{R_{exc}}} del alternador hasta 220 V y encender los focos por etapas.', 'Para parar, al revés: focos, {{R_{exc}}} del alternador, interruptor, {{R_{exc}}} del generador y red.'],
+    oral: [['¿Qué pasa en las cuatro máquinas cuando enciendes los focos?', 'Se carga toda la cadena: el alternador frena al motor CC, el motor CC pide más corriente al generador, el generador frena al motor CA y el motor CA toma más potencia de la red. La velocidad y las tensiones bajan un poco y se corrigen con los dos {{R_{exc}}}.'],
+      ['¿Por qué el amperímetro va en serie y el voltímetro en paralelo?', 'El amperímetro casi no tiene resistencia: tiene que pasar por él toda la corriente; en paralelo sería un cortocircuito. El voltímetro tiene una resistencia muy alta: mide la diferencia de potencial sin desviar corriente; en serie abriría el circuito.'],
+      ['¿Por qué los {{R_{exc}}} al máximo y la manivela en 0 al empezar?', 'Con {{R_{exc}}} al máximo la excitación y la tensión son mínimas; con la manivela en 0 toda la resistencia de arranque queda en serie con el inducido del motor CC.'],
+      ['¿Qué rendimiento tiene el grupo?', '{{η = P_{focos}/P_{red}}}: es el producto de los cuatro rendimientos. Con 85, 80, 80 y 80 % queda cerca del 44 %.']]
+  };
+
+  /* ---------- las cuatro máquinas ---------- */
+  const MQ = [
+    {
+      id: 'mca', n: 1, g: 'G-4', t: 'Motor asíncrono trifásico de rotor bobinado', short: 'Motor CA de rotor bobinado', sub: 'G-4 · en estrella a 380 V · pinza, V de fase y tacómetro', plan: 'x2a',
+      figs: hp => FIG.rpMcaPinza() + (hp ? '' : FIG.nPlaca()),
+      intro: 'Un <b>motor asíncrono trifásico de rotor bobinado conectado en estrella</b>. La red de 380 V entra por U, V y W; los finales X, Y y Z van unidos (estrella) y el rotor K, L, M va al reóstato de arranque (el tambor del tablero). Mueve a la dínamo del grupo G-4. Sus instrumentos: la pinza vatimétrica, un voltímetro de fase y el tacómetro.',
+      comp: [['Red trifásica de 380 V, 50 Hz (disyuntor del tablero)', 'Entrega la energía eléctrica; el disyuntor conecta, corta y protege', '—'],
+        ['Bornes U, V, W (principios U1, V1, W1)', 'Por ellos entra cada fase de la red al estator', '—'],
+        ['Puente X–Y–Z (finales U2, V2, W2)', 'Forma la estrella: cada devanado queda a {{380/√3 = 220}} V', '{{U_F}} entre U y la estrella'],
+        ['Estator: tres devanados a 120°', 'Crea el campo magnético giratorio a {{n_s = 1500}} rpm', '—'],
+        ['Rotor bobinado con anillos K, L, M', 'En él se inducen las corrientes que producen el par; los anillos lo sacan afuera', '—'],
+        ['Reóstato de arranque (tambor, en estrella)', 'Agrega resistencia al rotor: arranca con menos corriente y más par; al final queda en cero (rotor en corto)', 'La corriente de arranque baja'],
+        ['Pinza vatimétrica (W 3φ)', 'La mandíbula abraza una línea; sus puntas van a las otras dos', '{{U_L}}, {{I_L}}, {{P}} y {{cos φ}}'],
+        ['Multímetro en V (CA)', 'Entre un principio (U) y el punto estrella', '{{U_F}}'],
+        ['Tacómetro', 'Apoyado en el eje', '{{n}}, y con ella el deslizamiento {{s}}']],
+      path: ['<b>Estator:</b> L1 → U → devanado U–X → punto estrella → sale por los otros devanados (V–Y, W–Z) hacia L2 y L3. En estrella {{I_F = I_L}} y {{U_F = U_L/√3}}.',
+        '<b>Rotor:</b> las corrientes inducidas salen por los anillos K, L, M, pasan por el reóstato (en estrella) y vuelven; con el reóstato en cero circulan en corto dentro del rotor.',
+        '<b>Entre el estator y el rotor no hay cables:</b> la energía pasa por el campo magnético del entrehierro, como en un transformador cuyo secundario gira.'],
+      works: ['Las corrientes trifásicas en tres devanados a 120° crean un campo que gira a {{n_s = 120 f/p = 120·50/4 = 1500}} rpm.',
+        'El campo corta los conductores del rotor e induce en ellos una f.e.m.; como el rotor está cerrado (por el reóstato), circula corriente.',
+        'Corriente dentro de un campo ⇒ fuerzas ⇒ par: el rotor sigue al campo.',
+        'El rotor nunca llega a {{n_s}}, porque no cortaría flujo: el deslizamiento es {{s = (n_s − n)/n_s}}, de 1 a 4 %, y la frecuencia del rotor es {{f_r = s f}}, de 1 a 2 Hz.',
+        'Al cargar la dínamo el motor se frena un poco: sube {{s}}, sube la corriente del rotor y la potencia que toma de la red.'],
+      exps: [['Arranque con resistencia en el rotor', 'Tambor al MÁXIMO; cerrar la red; sacar resistencia por pasos hasta dejar el rotor en corto', '{{I_L}} (pinza) y {{n}} en cada paso', 'Con resistencia en el rotor arranca con menos corriente y más par (libro, 7.4 y fig. 7.10)'],
+        ['Vacío', 'Motor girando con la dínamo sin carga (interruptor abierto), a tensión nominal', '{{U_L}}, {{I_0}}, {{P_0}}, {{cos φ_0}}, {{n}}', 'Pérdidas en el hierro y mecánicas ({{P_0}}); {{cos φ_0}} bajo, cerca de 0,2, porque casi toda la corriente magnetiza (Fuentes, práctica 8)'],
+        ['Con carga', 'Cargar la dínamo: cerrar el interruptor (motor CC → alternador → focos)', '{{U_L}}, {{I_L}}, {{P}}, {{cos φ}}, {{n}}', 'Deslizamiento, par y rendimiento: al encender focos sube la potencia que toma (Fuentes, fig. 9.18)'],
+        ['Inversión de giro', 'Con todo apagado, cruzar dos fases de la red', 'El sentido de giro', 'El campo gira al revés. Ojo: la dínamo giraría al revés y no levantaría tensión'],
+        ['Resistencia del estator', 'Sin tensión: óhmetro o voltímetro y amperímetro entre U–X, V–Y y W–Z', '{{R}} por fase', 'Pérdidas en el cobre y circuito equivalente (Fuentes, práctica 2)'],
+        ['Rotor bloqueado (aparte)', 'Rotor trabado; tensión reducida hasta la corriente nominal', '{{U_{cc}}}, {{I_{cc}}}, {{P_{cc}}}', 'Pérdidas en el cobre y diagrama de Heyland; no se hace en la cadena']],
+      lect: [['{{U_L}} (pinza)', '≈ 380 V', 'Tensión de la red'],
+        ['{{U_F}} (multímetro)', '≈ 220 V', 'Comprueba la estrella: {{U_F = U_L/√3}}'],
+        ['{{I_L}} (pinza)', '3 a 4 A en vacío; 10,8 A nominal', 'Sube con la carga'],
+        ['{{P}} y {{cos φ}} (pinza)', '{{P = √3 U_L I_L cos φ}}', 'Potencia que toma de la red'],
+        ['{{n}} (tacómetro)', '1440 a 1490 rpm', '{{s = (1500 − n)/1500}}'],
+        ['{{s}}', '1 a 4 %', 'Más carga, más deslizamiento']],
+      oral: [['¿Qué armaste?', 'Un motor asíncrono trifásico de rotor bobinado en estrella: la red a U, V y W; X, Y y Z unidos; el rotor K, L, M al reóstato de arranque. Mueve al generador de CC del grupo G-4.'],
+        ['¿Qué experimentos se hacen con esta máquina?', 'Arranque con resistencia en el rotor; vacío (pérdidas del hierro y mecánicas, {{cos φ_0}}); con carga, cargando el generador (deslizamiento, par y rendimiento); inversión de giro; y aparte, rotor bloqueado y resistencia de los devanados.'],
+        ['¿Qué conexiones hiciste?', 'L1, L2 y L3 a U, V y W; el puente X–Y–Z; K, L y M al tambor; la pinza abraza la línea V y sus puntas van a W y U; el multímetro entre U y la estrella; el tacómetro al eje.'],
+        ['¿Qué valores tienes que leer?', '{{U_L}}, {{I_L}}, {{P}} y {{cos φ}} en la pinza; {{U_F}} en el multímetro; {{n}} en el tacómetro. Con ellos: {{P = √3 U_L I_L cos φ}}, {{U_F = U_L/√3}} y {{s = (n_s − n)/n_s}}.'],
+        ['¿Por qué en estrella?', 'Porque la red es de 380 V y cada devanado es de 220 V: en estrella cada fase recibe {{380/√3 = 220}} V. En triángulo sería para una red de 220 V.'],
+        ['¿Para qué sirve el reóstato del rotor?', 'Para arrancar con menos corriente y más par: la resistencia del rotor corre el par máximo hacia el arranque. Después se saca toda y el rotor queda en corto.'],
+        ['¿Qué es el deslizamiento?', '{{s = (n_s − n)/n_s}}: la diferencia relativa entre la velocidad del campo y la del rotor. Sin deslizamiento no se induce corriente y no hay par. En el lab: (1500 − 1435)/1500 = 4,3 %.'],
+        ['¿Por qué en vacío toma bastante corriente con un {{cos φ}} tan bajo?', 'Por el entrehierro: necesita mucha corriente para magnetizar, y esa corriente es reactiva; la potencia activa en vacío es poca (solo las pérdidas).'],
+        ['¿Qué pasa si el rotor queda abierto?', 'No circula corriente en el rotor: no hay par y el motor no arranca.']]
+    },
+    {
+      id: 'gcc', n: 2, g: 'G-4', t: 'Generador de corriente continua en derivación (shunt largo)', short: 'Generador CC shunt', sub: 'G-4 · campo 9–12 con A y R_exc · V entre 4 y 1', plan: 'x2b',
+      figs: hp => FIG.nGenShunt() + FIG.rpVacioGen() + (hp ? '' : FIG.lxGenShuntLab()),
+      intro: 'Un <b>generador de CC autoexcitado en derivación, en conexión shunt largo</b> (como en tu repaso y en el cuaderno de ELT-254): el inducido 1–2 en serie con los polos auxiliares 3–4 (puente 2–3) y el campo 9–12 en paralelo con la salida (puente 12–4), con el amperímetro y el reóstato de campo {{R_{exc}}} en serie. La salida, 4 (+) y 1 (−), va al interruptor y alimenta al motor CC.',
+      comp: [['Motor CA (máquina motriz)', 'Da la energía mecánica y una velocidad casi constante, cerca de 1440 rpm', '{{n}} con el tacómetro'],
+        ['Inducido 1–2 (A1–A2), colector y escobillas', 'En él se induce {{E = k n Φ}}; el colector la rectifica', '—'],
+        ['Polos auxiliares 3–4 (B1–B2) y puente 2–3', 'En serie con el inducido: compensan la reacción de inducido y evitan chispas en las escobillas', '—'],
+        ['Campo shunt 9–12 (E1–E2)', 'Crea el flujo Φ; muchas espiras de alambre fino, en paralelo', '—'],
+        ['Puente 12–4', 'Pone el campo en paralelo con la salida, después de los polos auxiliares: shunt largo', '—'],
+        ['Reóstato de campo {{R_{exc}}} (el redondo del tablero)', 'Regula {{I_{exc}}}, el flujo y la tensión; va al MÁXIMO para empezar', '—'],
+        ['Amperímetro de campo (CC, 10A–COM)', 'En serie entre el borne 9 y el {{R_{exc}}}', '{{I_{exc}}}'],
+        ['Voltímetro (CC)', 'En paralelo entre 4 (+) y 1 (−)', '{{U_b}}'],
+        ['Interruptor bipolar', 'Conecta la carga (el motor CC). Abierto, el generador está en vacío', '—'],
+        ['Carga: el motor CC y, detrás, el alternador y los focos', 'Consume la energía que entrega el generador', '{{I}}, con un amperímetro de línea']],
+      path: ['<b>Inducido:</b> dentro de la máquina la corriente va de 1 (−) a 2, cruza el puente 2–3, recorre los polos auxiliares 3–4 y sale por 4 (+): {{I_a = I + I_{exc}}}.',
+        '<b>Campo:</b> desde 4 (+) por el puente al 12, recorre el campo de 12 a 9, pasa por el amperímetro y el {{R_{exc}}} y vuelve a 1 (−): {{I_{exc}}}, cerca de 0,6 A.',
+        '<b>Carga:</b> desde 4 (+) por el interruptor al motor CC y de vuelta a 1 (−): {{I}}. Con el interruptor abierto, {{I = 0}} y por el inducido solo pasa {{I_{exc}}}.'],
+      works: ['El motor CA hace girar el inducido; el magnetismo remanente de los polos (2 a 3 % del flujo) induce una tensión pequeña, {{U_r}}, de 5 a 10 V.',
+        'Esa tensión hace circular {{I_{exc}}} por el campo; si el campo está bien conectado, su flujo se suma al remanente.',
+        'Más flujo ⇒ más tensión ⇒ más {{I_{exc}}} ⇒ más flujo: es la <b>autoexcitación</b>. Se detiene donde la recta del campo, {{U_b = (R_d + R_r) I_{exc}}}, corta a la curva de vacío (por la saturación).',
+        'Si {{R_{exc}}} es mayor que la resistencia crítica no levanta; al bajarlo la tensión sube hasta 220 V.',
+        'Con carga, {{U_b = E − R_a I_a}} y la reacción de inducido bajan la tensión; además, al bajar {{U_b}} baja {{I_{exc}}}. Por eso el shunt cae más que uno de excitación independiente.'],
+      exps: [['Tensión remanente', 'Campo desconectado (sacar el cable del 9), interruptor abierto, motor girando', '{{U}} entre 4 y 1', '{{U_r}}, de 2 a 3 % de {{U_n}}: comprueba que hay remanente'],
+        ['Vacío o magnetización, {{U_b = f(I_{exc})}}', 'Interruptor abierto ({{I = 0}}) y {{n}} constante. {{R_{exc}}} al máximo, conectar el campo y bajar {{R_{exc}}} por pasos (subida); después subirlo (bajada)', '{{I_{exc}}} y {{U_b}} en cada paso; {{n}}', 'Curva de vacío: remanente, zona recta y codo de saturación; la bajada queda arriba (histéresis)'],
+        ['Externa, {{U = f(I)}}', '{{R_{exc}}} fijo (el de 220 V en vacío) y {{n}} constante; cerrar el interruptor y aumentar la carga', '{{U}}, {{I}}, {{I_{exc}}}', 'Cuánto cae la tensión con la carga: la regulación {{ΔU %}}'],
+        ['Regulación, {{I_{exc} = f(I)}}', '{{U}} constante (220 V) y {{n}} constante: al cargar, bajar {{R_{exc}}} para sostener la tensión', '{{I_{exc}}} e {{I}}', 'Cuánto hay que excitar más al cargar'],
+        ['Carga, {{U_b = f(I_{exc})}} con {{I}} constante', 'Variar {{R_{exc}}} manteniendo la corriente de carga', '{{U_b}} e {{I_{exc}}}', 'Queda debajo de la de vacío: triángulo característico (reacción de inducido más {{I_a R_a}})'],
+        ['Cortocircuito, {{I_{cc} = f(I_{exc})}}', 'Solo con excitación independiente (el campo desde una fuente aparte) y {{U_b = 0}}', '{{I_{cc}}} e {{I_{exc}}}', 'Recta. En el shunt no se puede: al cortocircuitarlo se desexcita']],
+      lect: [['{{U_r}}', '5 a 10 V', 'Remanente, con el campo abierto'],
+        ['{{U_b}} (V entre 4 y 1)', '220 V nominal', 'Tensión que entrega'],
+        ['{{I_{exc}}} (A en el campo)', '≈ 0,6 A (placa 0,65 A)', '{{R_d + R_r = U_b/I_{exc}}}, de 340 a 370 Ω'],
+        ['{{I}} (carga)', 'Hasta 13,6 A', '{{I_a = I + I_{exc}}}'],
+        ['{{n}} (tacómetro)', '≈ 1440 rpm, constante', '{{E = k n Φ}}: si {{n}} baja, baja la tensión']],
+      box: { t: 'Tu pregunta: con la carga apagada, ¿sale la curva de vacío?',
+        h: '<p><b>Sí.</b> Con el interruptor abierto (o la manivela del arrancador en 0) el generador no alimenta al motor: {{I = 0}} y por el inducido solo pasa {{I_{exc}}}, tan pequeña que {{U_b ≈ E = k n Φ}}. Eso es el <b>vacío</b>, y esa curva es la misma que la de <b>magnetización</b>: {{U_b}} sigue al flujo e {{I_{exc}}} a la f.m.m.</p>' +
+          ol(['El voltímetro va entre <b>4 (+) y 1 (−)</b>: son los bornes de salida.',
+            'El amperímetro va en serie <b>entre el 9 y el reóstato</b>. Ese reóstato es el de <b>campo</b> ({{R_{exc}}}, el redondo del tablero), no uno de arranque: los de arranque son el tambor (motor CA) y el arrancador SUTER (motor CC).',
+            'La velocidad debe ser constante: anota {{n}} en cada punto; si cambia, la tensión cambia aunque {{I_{exc}}} sea la misma, porque {{E = k n Φ}}.',
+            'Empieza con {{R_{exc}}} al máximo y bájalo por pasos (subida); luego súbelo (bajada): la bajada queda arriba por la histéresis.']) +
+          '<p><b>El límite del shunt:</b> no puedes empezar desde {{I_{exc} = 0}} ni invertir la corriente, y cerca de la resistencia crítica la tensión salta. Por eso la curva completa, con el tercer cuadrante, se saca con <b>excitación independiente</b>: el campo desde una fuente aparte (guía L.MEC 314, práctica 9; guía ELT-254, cap. 5). En el shunt sale la parte útil, desde el remanente hasta la saturación.</p>' },
+      oral: [['¿Qué armaste?', 'Un generador de CC autoexcitado en derivación, conexión shunt largo: el inducido 1–2 con los polos auxiliares 3–4 (puente 2–3) y el campo 9–12 en paralelo con la salida (puente 12–4), con el amperímetro y el reóstato de campo en serie. La salida 4 (+) y 1 (−) va al interruptor.'],
+        ['¿Qué se hace con este circuito?', 'Con el interruptor abierto, la tensión remanente y la curva de vacío {{U_b = f(I_{exc})}}, bajando y subiendo {{R_{exc}}} a velocidad constante. Con el interruptor cerrado, la característica externa {{U = f(I)}} con {{R_{exc}}} fijo y la de regulación {{I_{exc} = f(I)}} sosteniendo 220 V.'],
+        ['¿Cómo funciona el circuito?', 'Se autoexcita: el remanente da una tensión pequeña, esa tensión hace pasar corriente por el campo, el flujo crece y la tensión sube hasta que el hierro se satura. El {{R_{exc}}} fija hasta dónde sube.'],
+        ['¿Qué valores lees?', '{{U_b}} con el voltímetro entre 4 y 1, {{I_{exc}}} con el amperímetro del campo y {{n}} con el tacómetro; con carga, también {{I}}.'],
+        ['¿Para qué sirve el {{R_{exc}}}?', 'Para regular {{I_{exc}}}, el flujo y la tensión. Va al máximo para empezar (tensión mínima). Además, con esa tensión se regula la velocidad del motor CC (Ward–Leonard).'],
+        ['¿Por qué no levanta tensión?', 'Falta remanente, el campo está invertido (su flujo se opone al remanente), {{R_{exc}}} es mayor que la crítica o la velocidad es baja. Se invierten 9 y 12, se baja {{R_{exc}}} o se magnetiza el campo con una fuente.'],
+        ['¿Qué es el shunt largo?', 'El campo toma la tensión de los bornes de salida, después de los polos auxiliares. En el shunt corto la toma directamente del inducido (1–2).'],
+        ['¿Qué pasa si el motor CA gira al revés?', 'La tensión remanente sale invertida y el campo la anula: no levanta. Hay que cruzar 9 y 12.'],
+        ['¿Para qué sirven los polos auxiliares?', 'Compensan la reacción de inducido en la zona donde conmutan las escobillas: sin ellos hay chispas.']]
+    },
+    {
+      id: 'mcc', n: 3, g: 'G-3', t: 'Motor de corriente continua shunt con arrancador', short: 'Motor CC shunt con SUTER', sub: 'G-3 · arrancador SUTER (+L, A, F) · V, A de campo y tacómetro', plan: 'x2c',
+      figs: hp => FIG.nMotShunt() + (hp ? '' : FIG.rpVelCampo()),
+      intro: 'Un <b>motor de CC en derivación (shunt)</b> alimentado por el generador del G-4 a través del interruptor bipolar y del <b>arrancador de 3 bornes SUTER</b>: +L a la línea, A al inducido (borne 1) y F al campo (borne 9, con el amperímetro). Puente 2–3; los bornes 4 y 12 van al (−). Mueve al alternador del G-3.',
+      comp: [['Interruptor bipolar', 'Conecta el motor al generador (+ y −)', '—'],
+        ['Voltímetro (CC)', 'A la salida del interruptor', '{{U}} del motor'],
+        ['Arrancador SUTER (+L, A, F)', 'Pone la resistencia de arranque en serie con el inducido y se saca de delga en delga; alimenta el campo desde el primer contacto', '—'],
+        ['Bobina de retención (dentro del arrancador)', 'En serie con el campo: sostiene la manivela al final; si falta la tensión o el campo, la suelta y vuelve a 0', 'Protege contra el embalamiento'],
+        ['Inducido 1–2 (A1–A2) y polos auxiliares 3–4 (puente 2–3)', 'La corriente del inducido dentro del campo produce el par {{T = k Φ I_a}}', '—'],
+        ['Campo shunt 9–12 (E1–E2)', 'Flujo casi constante ⇒ velocidad casi constante', '—'],
+        ['Amperímetro de campo (CC, 10A–COM)', 'En serie entre F y el borne 9', '{{I_{exc}}}'],
+        ['Reóstato de campo {{R_c}} (opcional)', 'En el campo: regula la velocidad por el flujo', '—'],
+        ['Tacómetro', 'En el eje', '{{n}}: 1500 rpm para 50 Hz']],
+      path: ['<b>Inducido:</b> + → interruptor → +L → manivela y resistencias del arrancador → A → 1 (A1) → inducido → 2 → puente 2–3 → polos auxiliares → 4 (B2) → (−): {{I_a}}.',
+        '<b>Campo:</b> +L → primer contacto → bobina de retención → F → amperímetro → 9 (E1) → campo → 12 (E2) → (−): {{I_{exc}}}.',
+        '<b>Línea:</b> {{I = I_a + I_{exc}}}. La corriente entra por A1 y E1 (+), como pide la NTC 1545 (fig. A.22): el motor gira en sentido horario.'],
+      works: ['Corriente en el campo ⇒ flujo Φ. Corriente en el inducido dentro del campo ⇒ fuerzas ⇒ par {{T = k Φ I_a}}.',
+        'El colector invierte la corriente de cada bobina al pasar de un polo al otro: el par no cambia de sentido.',
+        'Al girar se induce la fuerza contraelectromotriz {{E′ = k n Φ}}, opuesta a la tensión: {{U = E′ + R_a I_a}}. La corriente se ajusta sola a la carga.',
+        'Al arrancar, {{n = 0}} y {{E′ = 0}}: la corriente sería {{U/R_a}}, unos 300 A. El arrancador agrega {{R_{arr}}}: {{I_{arr} = U/(R_a + R_{arr})}}, cerca de 13 A con 17 Ω. Al subir {{n}} crece {{E′}} y se saca resistencia.',
+        'La velocidad es {{n = (U − R_a I_a)/(k Φ)}}: sube con la tensión (Ward–Leonard, con el {{R_{exc}}} del generador) y sube si baja el flujo ({{R_c}} en el campo). Si se abre el campo, Φ → 0 y el motor se embala.'],
+      exps: [['Arranque con el arrancador', 'Manivela en 0; cerrar el interruptor; pasar la manivela de delga en delga (un segundo en cada una)', '{{I}} en cada delga, {{n}}', 'La corriente de arranque queda limitada: {{I_{arr} = U/(R_a + R_{arr})}}'],
+        ['Regulación por tensión, {{n = f(U)}} (Ward–Leonard)', '{{I_{exc}}} del motor constante; variar el {{R_{exc}}} del generador', '{{U}} y {{n}}', '{{n}} casi proporcional a {{U}}: así se ajustan las 1500 rpm (50 Hz en el alternador)'],
+        ['Regulación por campo, {{n = f(I_{exc})}}', '{{U}} constante, sin carga; {{R_c}} en el campo del motor', '{{I_{exc}}} y {{n}}', 'Más {{R_c}} ⇒ menos {{I_{exc}}} ⇒ más {{n}}; nunca abrir el campo'],
+        ['Velocidad con carga, {{n = f(I_a)}}', '{{U}} e {{I_{exc}}} constantes; cargar el alternador (focos)', '{{I}} ({{I_a = I − I_{exc}}}) y {{n}}', 'La velocidad cae poco: es la ventaja del shunt'],
+        ['Par, {{T = f(I_a)}}, y mecánica, {{n = f(T)}}', 'Con freno Prony o dinamómetro en el eje (guías ELT-254 y L.MEC 314)', '{{I_a}}, {{T}}, {{n}}', '{{T = k Φ I_a}} es una recta'],
+        ['Inversión de giro', 'Invertir A1–A2 (o el campo), nunca los dos a la vez', 'El sentido de giro', 'El par cambia de signo']],
+      lect: [['{{U}} (V del motor)', '219 a 220 V', 'La del generador menos la caída en los cables'],
+        ['{{I_{exc}}} (A de campo)', '≈ 0,62 A (placa 0,65 A)', 'Casi constante'],
+        ['{{I}} de línea', 'Crece con la carga', '{{I_a = I − I_{exc}}}'],
+        ['{{n}} (tacómetro)', '≈ 1500 rpm', '50 Hz en el alternador'],
+        ['{{I_{arr}}}', '≈ 13 A en la primera delga', '{{U/(R_a + 17 Ω)}}: por eso el arrancador']],
+      oral: [['¿Qué armaste?', 'Un motor de CC shunt con arrancador de 3 bornes: del + del interruptor a +L; A al borne 1; F al borne 9 con el amperímetro de campo; puente 2–3; 4 y 12 al (−). Mueve al alternador.'],
+        ['¿Qué experimentos se hacen?', 'Arranque con el arrancador; regulación de velocidad por tensión (Ward–Leonard) y por campo; velocidad con carga, {{n = f(I_a)}}; par y mecánica con freno; inversión de giro.'],
+        ['¿Cómo funciona el arrancador?', 'La manivela pone toda la resistencia en serie con el inducido y se va sacando de delga en delga. El campo se alimenta desde el primer contacto, a plena tensión. La bobina de retención sostiene la manivela al final y la suelta si falta tensión o campo.'],
+        ['¿Por qué el campo va por F y no después de las resistencias?', 'Para tener el flujo máximo desde el arranque: con flujo máximo el par es máximo y la corriente de arranque menor. Además la bobina de retención, en el campo, protege si el campo se corta.'],
+        ['¿Por qué no se abre el campo en marcha?', 'Porque Φ → 0 y {{n = (U − R_a I_a)/(k Φ)}} se dispara: el motor se embala.'],
+        ['¿Cómo regulas la velocidad?', 'Con la tensión del inducido, variando el {{R_{exc}}} del generador (Ward–Leonard), o con el flujo, con un {{R_c}} en el campo.'],
+        ['¿Qué valores lees?', '{{U}} en el voltímetro, {{I_{exc}}} en el amperímetro de campo, {{n}} en el tacómetro y, si hay amperímetro de línea, {{I}}.'],
+        ['¿Por qué tiene que girar a 1500 rpm?', 'Por el alternador: {{f = p n/60 = 2·1500/60 = 50}} Hz.'],
+        ['¿Qué le pasa al encender los focos?', 'Necesita más par: toma más {{I_a}} y su velocidad cae un poco, porque {{R_a I_a}} crece. Se corrige subiendo la tensión del generador.']]
+    },
+    {
+      id: 'alt', n: 4, g: 'G-3', t: 'Alternador trifásico con excitación propia', short: 'Alternador trifásico', sub: 'G-3 · en Δ con excitatriz · A1/V1 en el rotor, A2/V2 en la línea, focos', plan: 'x2d',
+      figs: hp => FIG.lAltDelta() + FIG.rpAltCarga() + (hp ? '' : FIG.lCurvasAlt()),
+      intro: 'Un <b>alternador trifásico en triángulo con excitación propia</b>. La excitatriz (dínamo shunt del mismo eje: inducido A1–A2 con su inductor E1–E2 en paralelo) alimenta el rotor F1–F2 pasando por el amperímetro A1 y el reóstato {{R_{exc}}}, con el voltímetro V1 en el rotor. El estator va en Δ (puentes U–Z, V–X, W–Y) y alimenta el banco de focos con A2 en una línea y V2 entre dos líneas.',
+      comp: [['Motor CC (máquina motriz)', 'Gira a 1500 rpm para que salgan 50 Hz', '{{n}}'],
+        ['Excitatriz: dínamo shunt del eje (A1–A2, E1–E2)', 'Se autoexcita y da la corriente continua del rotor: es la excitación propia', '—'],
+        ['Reóstato {{R_{exc}}} (de la mesa)', 'Regula {{I_{exc}}}, el flujo y la tensión del alternador; va al MÁXIMO para empezar', '—'],
+        ['Amperímetro A1 (CC)', 'En serie con el rotor', '{{I_{exc}}}'],
+        ['Voltímetro V1 (CC)', 'Entre F1 y F2', '{{V_{exc}}}'],
+        ['Rotor (inductor) F1–F2 con anillos', 'Electroimán que gira y crea el campo giratorio', '—'],
+        ['Estator (inducido) U–X, V–Y, W–Z', 'En él se inducen las tres f.e.m. desfasadas 120°', '—'],
+        ['Puentes U–Z, V–X, W–Y', 'Forman el triángulo: {{U_L = U_f = 220}} V', '—'],
+        ['Amperímetro A2 (CA)', 'En serie en una línea', '{{I_L}}'],
+        ['Voltímetro V2 (CA)', 'Entre dos líneas', '{{U_L}}'],
+        ['Banco de focos en estrella (con N)', 'Carga resistiva: {{cos φ = 1}}', '{{P = √3 U_L I_L}}']],
+      path: ['<b>Excitación (CC):</b> el inducido de la excitatriz → amperímetro A1 → {{R_{exc}}} → rotor F1 → F2 → vuelve a la excitatriz. Su inductor E1–E2 va en paralelo con su inducido (shunt). {{I_{exc}}}, de 0,8 a 0,9 A.',
+        '<b>Estator → carga (CA):</b> cada línea sale de un vértice del triángulo (U, V, W), pasa por A2 (la que lo tiene) y llega a un foco; los focos se unen en el punto estrella N. Dentro del triángulo circula {{I_f = I_L/√3}}.',
+        '<b>Entre el rotor y el estator no hay cables:</b> la energía pasa por el campo giratorio.'],
+      works: ['El motor CC hace girar el eje: la excitatriz se autoexcita y entrega corriente continua al rotor (F1–F2).',
+        'El rotor excitado es un electroimán que gira: su campo barre los tres devanados del estator.',
+        'En cada fase se induce {{E = 4.44 f N Φ k_w}}, desfasadas 120°, con {{f = p n/60}} (2 pares de polos a 1500 rpm ⇒ 50 Hz).',
+        'Con {{R_{exc}}} se regula {{I_{exc}}} ⇒ Φ ⇒ la tensión, sin tocar la frecuencia; con la velocidad cambian la frecuencia y la tensión.',
+        'Con carga, la corriente del estator produce caídas y reacción de armadura: {{E = V + I(R_s + jX_s)}}. Con focos (resistivos) la tensión baja poco; se recupera bajando {{R_{exc}}}.'],
+      exps: [['Vacío, {{E_0 = f(I_{exc})}}', 'Focos apagados ({{I = 0}}), {{n}} = 1500 rpm constante; bajar {{R_{exc}}} por pasos, siempre subiendo, hasta 1,1 veces {{U_n}}; después la bajada', '{{I_{exc}}} (A1), {{V_{exc}}} (V1), {{E_0}} (V2), {{n}}', 'Curva de magnetización: remanente, recta y codo (L.MEC 314 y Fuentes, práctica 7)'],
+        ['Carga resistiva o externa, {{U = f(I)}}', '{{I_{exc}}} fija (la de 220 V en vacío) y {{n}} = 1500 rpm (reajustar con el motor CC); encender focos por etapas', '{{U_L}} (V2), {{I_L}} (A2), {{P}}', 'La tensión baja poco con carga resistiva'],
+        ['Regulación, {{I_{exc} = f(I)}}', 'Sostener 220 V bajando {{R_{exc}}} a medida que se carga', '{{I_{exc}}} e {{I_L}}', 'Cuánto hay que excitar más al cargar'],
+        ['Cortocircuito, {{I_{cc} = f(I_{exc})}}', 'Bornes unidos a través de uno o dos amperímetros; {{n}} = 1500 rpm; {{I_{exc}}} desde 0 hasta que {{I_{cc} = I_n}}', '{{I_{cc}}} e {{I_{exc}}}', 'Recta; con la de vacío, {{X_s = E_0/I_{cc}}} (misma {{I_{exc}}}, valores por fase)'],
+        ['Carga inductiva o capacitiva', 'Bancos de bobinas o de condensadores, con {{I}} cerca de {{I_n}}', '{{U}}, {{I}}, {{I_{exc}}}', 'Con L la tensión cae mucho (desmagnetiza); con C sube'],
+        ['Frecuencia y velocidad', 'Variar {{n}} con el motor CC', '{{n}} y {{f}}', '{{f = p n/60}}']],
+      lect: [['{{n}} (tacómetro)', '1500 rpm', '{{f = 50}} Hz'],
+        ['{{I_{exc}}} (A1)', '≈ 0,85 A', 'Regula la tensión'],
+        ['{{V_{exc}}} (V1)', '≈ 24 V', '{{P_{exc} = V_{exc} I_{exc}}}, cerca de 20 W'],
+        ['{{U_L}} (V2)', '220 V (en Δ)', 'En estrella serían 380 V'],
+        ['{{I_L}} (A2)', '0,79 A con 300 W; 5,3 A nominal', 'Dentro del Δ, {{I_f = I_L/√3}}'],
+        ['{{P}}', '{{P = √3 U_L I_L}} con {{cos φ = 1}}', '300 W ⇒ {{I_L = 0.787}} A']],
+      oral: [['¿Qué armaste?', 'Un alternador trifásico en triángulo con excitación propia: la excitatriz del eje alimenta el rotor F1–F2 por A1 y el {{R_{exc}}}, con V1 en el rotor; el estator en Δ (U–Z, V–X, W–Y) alimenta los focos con A2 en una línea y V2 entre dos líneas.'],
+        ['¿Qué es la excitación propia?', 'Que la corriente continua del rotor la da su propia excitatriz, una dínamo shunt en el mismo eje, y no una fuente aparte.'],
+        ['¿Qué experimentos se hacen?', 'Vacío, {{E_0 = f(I_{exc})}}; carga resistiva o externa, {{U = f(I)}}; regulación, {{I_{exc} = f(I)}}; cortocircuito, {{I_{cc} = f(I_{exc})}}, y con las dos la reactancia síncrona; cargas inductivas o capacitivas.'],
+        ['¿Qué valores lees?', '{{I_{exc}}} en A1, {{V_{exc}}} en V1, {{U_L}} en V2, {{I_L}} en A2 y {{n}} en el tacómetro (o {{f}}).'],
+        ['¿Cómo regulas la tensión y la frecuencia?', 'La tensión con {{R_{exc}}}: {{I_{exc}}} ⇒ Φ ⇒ E. La frecuencia con la velocidad, que se ajusta en el motor CC con el {{R_{exc}}} del generador.'],
+        ['¿Por qué en triángulo?', 'Para tener 220 V entre líneas, la tensión del alternador (2 kVA, 220 V, 5,3 A) y la de los focos. En estrella daría 380 V.'],
+        ['¿Cómo calculas la corriente de los focos?', '{{I_L = P/(√3 U_L cos φ) = 300/(√3·220·1) = 0.787}} A; cada foco queda a {{220/√3 = 127}} V.'],
+        ['¿Qué pasa con la tensión al encender los focos?', 'Baja un poco por la caída en {{R_s}} y {{X_s}} y por la reacción de armadura; se sube {{I_{exc}}} para volver a 220 V. La velocidad también cae un poco: se reajusta en el motor CC.']]
+    }];
+  const BY = {}; MQ.forEach(m => { BY[m.id] = m; });
+
+  /* ---------- página (simulador) y página de la calculadora (hp: listas en vez de tablas) ---------- */
+  /* pregunta del ingeniero y su respuesta; en la calculadora la pregunta va en otro color (class tip) */
+  const QA = (q, a, hp) => hp ? '<p class="tip">' + F(q) + '</p><p>' + F(a) + '</p>' : '<p class="pr-oq"><b>' + F(q) + '</b><br>' + F(a) + '</p>';
+  const T = (head, rows, hp) => hp ?ul(rows.map(r => '<b>' + F(r[0]) + ':</b> ' + r.slice(1).filter(x => x && x !== '—').map(F).join(' · ')))
+    : tbl(head, rows.map(r => r.map(F)));
+  function html(id, mode) {
+    const m = BY[id], hp = mode === 'hp';
+    let s = '<p class="lead">' + F(m.intro) + '</p>' + m.figs(hp);
+    s += H('Qué hace cada componente') + T(['Componente', 'Qué hace', 'Qué mides'], m.comp, hp);
+    s += H('Por dónde circula la corriente') + ul(m.path.map(F));
+    s += H('Cómo funciona') + ol(m.works.map(F));
+    s += H('Experimentos que se hacen') + T(['Experimento', 'Cómo se hace', 'Qué se lee', 'Qué se obtiene'], m.exps, hp);
+    s += H('Qué valores lees y qué calculas') + T(['Magnitud', 'Valor típico', 'Para qué'], m.lect, hp);
+    if (m.box) s += '<div class="rp-box">' + H(F(m.box.t)) + F(m.box.h) + '</div>';
+    s += H('Lo que pregunta el ingeniero') + m.oral.map(([q, a]) => QA(q, a, hp)).join('');
+    if (!hp) s += H('Plano con los cables numerados (tu hoja «Conexión máquinas verdes»)') + PRAC.plan(m.plan) + '<p class="small"><b>Cables en orden</b> (primero los puentes y el lazo de fuerza, al final los voltímetros):</p>' + PRAC.cables(m.plan) +
+      '<div class="row" style="gap:6px"><button class="btn sm" data-act="lx-open-id" data-m="' + m.plan + '">Armarlo en el tablero</button><button class="btn sm pri" data-act="lx-open-id" data-m="' + m.plan + '" data-x="1">⏱ Con reloj</button></div>';
+    return subTxt(s);
+  }
+  function cadena(mode) {
+    const hp = mode === 'hp';
+    return subTxt('<p class="lead">' + F(CAD.intro) + '</p>' + FIG.lxCadena() +
+      H('Qué pasa en las cuatro máquinas al encender los focos') + ol(CAD.focos.map(F)) +
+      H('Antes de energizar') + ul(CAD.antes.map(F)) + H('Orden de arranque y de parada') + ol(CAD.orden.map(F)) +
+      H('Lo que pregunta el ingeniero de toda la cadena') + CAD.oral.map(([q, a]) => QA(q, a, hp)).join('') +
+      (hp ? '' : '<p class="small muted">El plano de la cadena completa, con los cables numerados, está en «Armar y medir».</p>'));
+  }
+
+  /* las cuatro de un vistazo */
+  const GL = [
+    ['1. Motor de rotor bobinado', [['Grupo y placa', 'G-4 · 7 CV, 1435 rpm, Y 380 V 10,8 A'], ['Conexión', 'estrella (X–Y–Z) a la red; rotor K, L, M al tambor'], ['Instrumentos', 'pinza vatimétrica, V de fase, tacómetro'], ['Lees', '{{U_L}}, {{I_L}}, {{P}}, {{cos φ}}, {{U_F}}, {{n}}']]],
+    ['2. Generador CC shunt', [['Grupo y placa', 'G-4 · 3 kW, 220 V, 13,6 A, I_exc 0,65 A'], ['Conexión', 'puentes 2–3 y 12–4; 9 → A → R_exc → 1; salida 4 (+) y 1 (−)'], ['Instrumentos', 'A de campo, V de salida, tacómetro'], ['Lees', '{{U_b}}, {{I_{exc}}}, {{n}}; con carga {{I}}']]],
+    ['3. Motor CC shunt', [['Grupo y placa', 'G-3 · 3,5 kW, 220 V, 15,6 A'], ['Conexión', '+L del SUTER; A → 1; F → A → 9; puente 2–3; 4 y 12 al −'], ['Instrumentos', 'V a la entrada, A de campo, tacómetro'], ['Lees', '{{U}}, {{I_{exc}}}, {{n}}']]],
+    ['4. Alternador', [['Grupo y placa', 'G-3 · 2 kVA, 220 V (Δ), 5,3 A, 1500 rpm'], ['Conexión', 'Δ (U–Z, V–X, W–Y); excitatriz → A1 → R_exc → rotor; focos'], ['Instrumentos', 'A1 y V1 (excitación), A2 y V2 (línea)'], ['Lees', '{{I_{exc}}}, {{V_{exc}}}, {{U_L}}, {{I_L}}, {{n}}']]]];
+  const glance = () => '<section class="card stack"><h2>Las 4 máquinas de un vistazo</h2><div class="rp-gl">' +
+    subTxt(GL.map(([t, f]) => '<div class="rp-gli"><h3>' + t + '</h3><dl>' + f.map(([k, v]) => '<dt>' + k + '</dt><dd>' + F(v) + '</dd>').join('') + '</dl></div>').join('')) + '</div></section>';
+
+  /* la hoja del 23.11 con el enlace a cada respuesta */
+  const sheet = () => {
+    const E = EXBY.lp2311;
+    return '<section class="card stack"><div class="eyebrow">2.º parcial teórico de laboratorio · LP 23.11.2026</div><h2>La hoja del 23.11 (dicen que en el final se repite, con algo más)</h2>' +
+      '<ol>' + E.items.map(it => '<li>' + esc(it.text) + ' <a href="#q-' + it.q + '">Respuesta completa →</a></li>').join('') + '</ol>' +
+      '<div class="row"><button class="btn pri" data-act="exam-start" data-id="lp2311">Rendir esta hoja · 72 min</button><button class="btn" data-act="exam-start" data-id="lsf">Simulacro del final · 108 min</button></div></section>';
+  };
+
+  function view() {
+    const card = (k, n, t, sub, body, open) => '<details class="card pr-c rp-c" id="rp-' + k + '"' + (open ? ' open' : '') + '><summary><span class="pr-rk">' + n + '</span><span class="pr-t"><b>' + esc(t) + '</b><span class="small muted">' + CAP(esc(sub)) + '</span></span></summary>' +
+      (open ? '<div class="stack pr-b">' + body() + '</div>' : '<div class="stack pr-b" data-rp="' + k + '"></div>') + '</details>';
+    return labHead('rep') + '<div class="stack"><section class="card stack pr-hero"><div class="eyebrow">Final de laboratorio · lunes 14 de diciembre</div><h2>Armado y oral: las 4 máquinas verdes</h2>' +
+      '<p>Lo que pregunta el ingeniero en el examen práctico, máquina por máquina: <b>qué armaste, qué hace cada componente, por dónde va la corriente, cómo funciona, qué experimentos se hacen, qué valores lees</b> y sus preguntas con la respuesta. Sale de las guías ELT-254 (y el cuaderno de Chacón) y L.MEC 314 y del libro del Ing. Fuentes.</p>' +
+      '<div class="row"><a class="btn pri" href="#labo-prac">Armar y medir (5 min)</a><button class="btn" data-act="exam-start" data-id="lp2311">Rendir la hoja del 23.11</button></div></section>' +
+      glance() + card('cad', '0', 'La cadena: cómo se unen las cuatro', 'qué pasa al encender los focos · antes de energizar · orden de arranque', () => cadena(), true) +
+      MQ.map(m => card(m.id, m.n, m.short, m.sub, () => html(m.id), false)).join('') + sheet() + '</div>';
+  }
+  document.addEventListener('toggle', ev => {
+    const d = ev.target; if (!d || !d.classList || !d.classList.contains('rp-c') || !d.open) return;
+    const b = d.querySelector('.pr-b[data-rp]'); if (b && !b.dataset.done) { b.innerHTML = b.dataset.rp === 'cad' ? cadena() : html(b.dataset.rp); b.dataset.done = '1'; }
+  }, true);
+
+  /* ---------- LaTeX (para el PDF con el preámbulo Byquid): el mismo texto ---------- */
+  const TXM = { 'Φ': '\\Phi ', 'φ': '\\varphi ', 'Δ': '\\Delta ', 'η': '\\eta ', 'ω': '\\omega ', 'π': '\\pi ', 'μ': '\\mu ', 'θ': '\\theta ', 'Ω': '\\Omega ', 'ℜ': '\\Re ', '·': '\\cdot ', '−': '-', '≈': '\\approx ', '⇒': '\\Rightarrow ', '→': '\\to ', '′': "'", '%': '\\%', '±': '\\pm ', '×': '\\times ', '≥': '\\geq ', '≤': '\\leq ' };
+  function texMath(f) {
+    let s = String(f).replace(/\[\[(.*?)\]\]/g, (_, u) => '\\mathrm{' + u + '}');
+    s = s.replace(/√\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√(\d+)/g, '\\sqrt{$1}');
+    s = s.replace(/_\{([A-Za-zñáéíóú]{2,})\}/g, '_{\\mathrm{$1}}');
+    s = s.replace(/\bcos\b/g, '\\cos ').replace(/\bsen\b/g, '\\operatorname{sen} ');
+    s = s.replace(/(\d)\.(\d)/g, '$1{,}$2');
+    s = s.replace(/[ΦφΔηωπμθΩℜ·−≈⇒→′%±×≥≤]/g, c => TXM[c]);
+    return s;
+  }
+  const TXT = { '→': '$\\to$', '⇒': '$\\Rightarrow$', '≈': '$\\approx$', '·': '$\\cdot$', '−': '$-$', 'Ω': '$\\Omega$', 'φ': '$\\varphi$', 'Φ': '$\\Phi$', 'Δ': '$\\Delta$', 'η': '$\\eta$', 'ω': '$\\omega$', 'μ': '$\\mu$', '×': '$\\times$', '±': '$\\pm$', '%': '\\%', '&': '\\&', '#': '\\#', '_': '\\_', '~': '\\textasciitilde{}', '^': '\\^{}', '√': '$\\surd$' };
+  const texText = t => String(t).replace(/<b>/g, '\u0001').replace(/<\/b>/g, '\u0002').replace(/<[^>]+>/g, '')
+    .replace(/[→⇒≈·−ΩφΦΔημω×±%&#_~^√]/g, c => TXT[c]).replace(/\u0001/g, '\\textbf{').replace(/\u0002/g, '}');
+  function TX(s) {
+    let out = '', k = 0; const re = /\{\{([\s\S]+?)\}\}(?!\})/g; let m;
+    while ((m = re.exec(s))) { out += texText(s.slice(k, m.index)) + '$' + texMath(m[1]) + '$'; k = re.lastIndex; }
+    out += texText(s.slice(k));
+    return out.replace(/\$\$/g, ' ');
+  }
+  const texTable = (spec, head, rows) => '\\begin{xltabular}{\\linewidth}{@{}' + spec + '@{}}\\toprule\n' + head.map(h => '\\textbf{' + h + '}').join(' & ') + '\\\\\\midrule\\endhead\n' +
+    rows.map(r => r.map(c => TX(c)).join(' & ') + '\\\\').join('\\addlinespace[2pt]\n') + '\\bottomrule\n\\end{xltabular}\n';
+  const texList = (env, a) => '\\begin{' + env + '}[leftmargin=*,itemsep=2pt,topsep=3pt]\n' + a.map(x => '\\item ' + TX(x)).join('\n') + '\n\\end{' + env + '}\n';
+  const texQA = q => q.map(([p, r]) => '\\PR{' + TX(p) + '}{' + TX(r) + '}').join('\n') + '\n';
+  const RR = '>{\\RaggedRight\\arraybackslash}';
+  function texBoxHtml(h) {
+    /* el recuadro de la pregunta: párrafos y una lista numerada */
+    return h.replace(/<\/?p>/g, '\n\n').replace(/<ol>/g, '\\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]').replace(/<\/ol>/g, '\\end{enumerate}').replace(/<li>/g, '\\item ').replace(/<\/li>/g, '\n');
+  }
+  function tex() {
+    let s = '\\section{La cadena: cómo se unen las cuatro máquinas}\n' + TX(CAD.intro) + '\n\\input{circ-cadena}\n';
+    s += '\\subsection{Qué pasa en las cuatro máquinas al encender los focos}\n' + texList('enumerate', CAD.focos);
+    s += '\\subsection{Antes de energizar}\n' + texList('itemize', CAD.antes) + '\\subsection{Orden de arranque y de parada}\n' + texList('enumerate', CAD.orden);
+    s += '\\subsection{Lo que pregunta el ingeniero de toda la cadena}\n' + texQA(CAD.oral);
+    MQ.forEach(m => {
+      s += '\\titulohoja{Máquina ' + m.n + ' · ' + m.t + ' (' + m.g + ')}\n';
+      s += '\\begin{IdeaClave}[Qué armaste]\n' + TX(m.intro) + '\n\\end{IdeaClave}\n\\input{circ-' + m.id + '}\n';
+      s += '\\subsection{Qué hace cada componente}\n' + texTable(RR + 'p{0.30\\linewidth}' + RR + 'X' + RR + 'p{0.22\\linewidth}', ['Componente', 'Qué hace', 'Qué mides'], m.comp);
+      s += '\\subsection{Por dónde circula la corriente}\n' + texList('itemize', m.path);
+      s += '\\subsection{Cómo funciona}\n' + texList('enumerate', m.works);
+      if (m.id === 'gcc' || m.id === 'alt') s += '\\input{curva-' + m.id + '}\n';
+      s += '\\subsection{Experimentos que se hacen}\n' + texTable(RR + 'p{0.19\\linewidth}' + RR + 'X' + RR + 'p{0.19\\linewidth}' + RR + 'p{0.24\\linewidth}', ['Experimento', 'Cómo se hace', 'Qué se lee', 'Qué se obtiene'], m.exps);
+      s += '\\subsection{Qué valores lees y qué calculas}\n' + texTable(RR + 'p{0.26\\linewidth}' + RR + 'p{0.30\\linewidth}' + RR + 'X', ['Magnitud', 'Valor típico', 'Para qué'], m.lect);
+      if (m.box) s += '\\begin{IdeaClave}[' + TX(m.box.t) + ']\n' + TX(texBoxHtml(m.box.h)) + '\n\\end{IdeaClave}\n';
+      s += '\\subsection{Lo que pregunta el ingeniero}\n' + texQA(m.oral);
+    });
+    return s;
+  }
+  return { MQ, BY, CAD, html, cadena, view, tex, glance };
+})();
+function vLabRepaso() { return REP.view(); }
+
 /* ---- planteo.js ---- */
 /* ============================================================
    Recuperatorio de teoría: cada respuesta empieza con un PLANTEAMIENTO
@@ -11011,7 +11629,7 @@ function labSecOf(h) {
   if (h.startsWith('q-')) { const q = QBY[h.slice(2)]; if (!q || q.block !== 'lab') return 'labo'; return partOf(q) === 'teo' ? 'labo-teo' : LAB_CALC.indexOf(q.id) >= 0 ? 'labo-pra' : 'labo-arm'; }
   if (['labo-teo', 'labo-placas', 'labo-oral'].indexOf(h) >= 0) return 'labo-teo';
   if (['labo-pra', 'labo-prob'].indexOf(h) >= 0) return 'labo-pra';
-  if (['labo-arm', 'labo-armq', 'labo-prac', 'labo-conex', 'labo-norma', 'labo-dib'].indexOf(h) >= 0) return 'labo-arm';
+  if (['labo-arm', 'labo-rep', 'labo-armq', 'labo-prac', 'labo-conex', 'labo-norma', 'labo-dib'].indexOf(h) >= 0) return 'labo-arm';
   return 'labo';
 }
 /* aviso cuando se abre una ruta de la otra materia */
@@ -11049,7 +11667,7 @@ function footer() {
   return '<section class="stack"><div class="row small muted"><span class="sync' + (SYNC.status === 'on' ? ' on' : '') + '"></span><span class="synclabel grow">' + SYNC.label() + '</span>' +
     (UI.confirmReset ? '' : '<button class="btn sm ghost" data-act="reset">Reiniciar progreso</button>') + '</div>' +
     (UI.confirmReset ? '<div class="confirm"><span class="grow">Se borran tus notas, tarjetas e historial en todos tus dispositivos. ¿Seguro?</span><button class="btn sm" data-act="reset-no">Cancelar</button><button class="btn sm pri" data-act="reset-yes">Sí, borrar</button></div>' : '') +
-    '<p class="foot">' + (APPK === 'lab' ? 'Laboratorio de máquinas (L.MEC 314): armado con el libro y las clases del Ing. Juan Fuentes Sotomayor, la guía de prácticas, las hojas reales de exámenes de laboratorio y tu hoja «Conexión máquinas verdes». Los exámenes de teoría están en el simulador de Teoría. Versión 30.'
+    '<p class="foot">' + (APPK === 'lab' ? 'Laboratorio de máquinas (L.MEC 314): armado con el libro y las clases del Ing. Juan Fuentes Sotomayor, la guía de prácticas, las hojas reales de exámenes de laboratorio y tu hoja «Conexión máquinas verdes». Los exámenes de teoría están en el simulador de Teoría. Versión 32.'
       : 'Armado con el texto y los apuntes de clase del Ing. Eduardo Vía (hasta el arranque de motores de inducción), tus guías y solucionarios y las hojas reales del 1.er y 2.º parcial, del recuperatorio, de los finales y del 2T (II/2026)' + (APPK === 'teo' ? '. El laboratorio tiene su propio simulador. Versión 30.' : '; en el laboratorio, el examen práctico armado con tu hoja «Conexión máquinas verdes». Versión 30.')) + '</p></section>';
 }
 
@@ -11337,7 +11955,7 @@ function route(keep) {
   else if (APPK === 'lab' && h === 'labo') html = vLabExams();
   else if (APPK === 'lab' && h === 'labo-teo') html = vLabTeoria();
   else if (APPK === 'lab' && h === 'labo-pra') html = vLabPractica();
-  else if (APPK === 'lab' && h === 'labo-arm') html = vLaboPrac();
+  else if (APPK === 'lab' && h === 'labo-arm') html = vLabRepaso();
   else if (APPK === 'lab' && h === 'labo-armq') html = vLabArmado();
   else if (APPK === 'lab' && h === 'labo-oral') html = vLaboOral();
   else if (h === 'inicio') html = vHome();
@@ -11360,6 +11978,7 @@ function route(keep) {
   else if (h === 'labo-norma') html = vLaboNorma();
   else if (h === 'labo-dib') html = vLaboDib();
   else if (h === 'labo-prac') html = vLaboPrac();
+  else if (h === 'labo-rep') html = vLabRepaso();
   else if (h === 'lab') html = pracTabs('sim') + LAB.index();
   else if (h.startsWith('lab-') && LAB.LIST.some(x => x[0] === h.slice(4))) html = LAB.view(h.slice(4));
   else if (h === 'rendir') html = vRun();
@@ -11553,5 +12172,5 @@ SYNC.init();
 IA.init();
 
 </script>
-</body>
-</html>
+
+</body></html>
